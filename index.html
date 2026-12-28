@@ -134,11 +134,11 @@
                     </div>
                 </div>
                 <div class="flex items-center space-x-2">
-                    <button onclick="switchTab('dashboard')" id="nav-dashboard" class="px-3 py-2 rounded-2xl text-xs font-medium transition-all duration-300 flex items-center space-x-1.5 bg-orange-50 text-orange-700 shadow-sm">
+                    <button onclick="switchTab('dashboard')" id="nav-dashboard" class="px-3 py-2 rounded-2xl text-xs font-medium transition-all duration-300 flex items-center space-x-1.5 bg-orange-50 text-orange-700 shadow-sm cursor-pointer">
                         <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
                         <span class="hidden sm:inline">Absensi</span>
                     </button>
-                    <button onclick="switchTab('admin')" id="nav-admin" class="px-3 py-2 rounded-2xl text-xs font-medium transition-all duration-300 flex items-center space-x-1.5 text-slate-600 hover:bg-slate-100">
+                    <button onclick="switchTab('admin')" id="nav-admin" class="px-3 py-2 rounded-2xl text-xs font-medium transition-all duration-300 flex items-center space-x-1.5 text-slate-600 hover:bg-slate-100 cursor-pointer">
                         <i data-lucide="shield-check" class="w-4 h-4"></i>
                         <span class="hidden sm:inline">Admin</span>
                     </button>
@@ -179,7 +179,7 @@
                         <div class="relative">
                             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Pilih Kegiatan</label>
                             <div id="dropdown-activity" class="relative">
-                                <button type="button" onclick="toggleCustomDropdown('activity')" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-700 flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 transition">
+                                <button type="button" onclick="toggleCustomDropdown('activity')" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-700 flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 transition cursor-pointer">
                                     <span id="selected-activity-text" class="text-slate-400">-- Pilih Kegiatan --</span>
                                     <i data-lucide="chevron-down" id="icon-activity" class="w-4 h-4 text-slate-400 transition-transform duration-300"></i>
                                 </button>
@@ -191,7 +191,7 @@
                         <div class="relative">
                             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Peran</label>
                             <div id="dropdown-role" class="relative">
-                                <button type="button" onclick="toggleCustomDropdown('role')" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-700 flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 transition">
+                                <button type="button" onclick="toggleCustomDropdown('role')" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-700 flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 transition cursor-pointer">
                                     <span id="selected-role-text">Peserta</span>
                                     <i data-lucide="chevron-down" id="icon-role" class="w-4 h-4 text-slate-400 transition-transform duration-300"></i>
                                 </button>
@@ -211,7 +211,7 @@
                         <div class="relative">
                             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Keterangan Kehadiran</label>
                             <div id="dropdown-status" class="relative">
-                                <button type="button" onclick="toggleCustomDropdown('status')" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-700 flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 transition">
+                                <button type="button" onclick="toggleCustomDropdown('status')" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-700 flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 transition cursor-pointer">
                                     <span id="selected-status-text">Hadir</span>
                                     <i data-lucide="chevron-down" id="icon-status" class="w-4 h-4 text-slate-400 transition-transform duration-300"></i>
                                 </button>
@@ -224,7 +224,7 @@
                             <input type="hidden" id="statusSelect" value="Hadir" required>
                         </div>
 
-                        <button type="submit" id="submitBtn" class="w-full mt-4 bg-slate-900 hover:bg-black text-white font-bold py-4 px-6 rounded-2xl shadow-lg transition flex items-center justify-center space-x-2 text-sm tracking-wide">
+                        <button type="submit" id="submitBtn" class="w-full mt-4 bg-slate-900 hover:bg-black text-white font-bold py-4 px-6 rounded-2xl shadow-lg transition flex items-center justify-center space-x-2 text-sm tracking-wide cursor-pointer">
                             <span>KIRIM KEHADIRAN</span>
                         </button>
                     </form>
@@ -261,7 +261,7 @@
                             </div>
                         </div>
 
-                        <button type="submit" id="loginBtn" class="w-full mt-2 bg-orange-600 hover:bg-orange-700 text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg transition flex items-center justify-center space-x-2 text-sm tracking-wide">
+                        <button type="submit" id="loginBtn" class="w-full mt-2 bg-orange-600 hover:bg-orange-700 text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg transition flex items-center justify-center space-x-2 text-sm tracking-wide cursor-pointer">
                             <span>MASUK ADMIN</span>
                         </button>
                     </form>
@@ -274,7 +274,7 @@
                             <h4 id="backupAlertTitle" class="text-xs font-bold uppercase tracking-wider"></h4>
                             <p id="backupAlertText" class="text-xs mt-1"></p>
                             <div class="mt-3 flex items-center space-x-2">
-                                <button onclick="exportToExcel()" class="px-3 py-1.5 bg-slate-900 hover:bg-black text-white rounded-xl text-[11px] font-bold transition shadow-sm flex items-center space-x-1">
+                                <button onclick="exportToExcel()" class="px-3 py-1.5 bg-slate-900 hover:bg-black text-white rounded-xl text-[11px] font-bold transition shadow-sm flex items-center space-x-1 cursor-pointer">
                                     <i data-lucide="download" class="w-3.5 h-3.5"></i>
                                    <span>Backup ke Excel Sekarang</span>
                                 </button>
@@ -291,11 +291,11 @@
                             <p class="text-xs text-slate-500">Kelola kegiatan, palet CSS custom, dan sinkronisasi</p>
                         </div>
                         <div class="flex items-center space-x-2">
-                            <button onclick="loadAdminData()" class="px-3.5 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center space-x-1.5">
+                            <button onclick="loadAdminData()" class="px-3.5 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center space-x-1.5 cursor-pointer">
                                 <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
                                 <span>Muat Ulang</span>
                             </button>
-                            <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition flex items-center space-x-1.5">
+                            <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition flex items-center space-x-1.5 cursor-pointer">
                                 <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
                                 <span>Keluar</span>
                             </button>
@@ -342,7 +342,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
                             <input type="text" id="newActivityInput" placeholder="Nama kegiatan baru..." class="sm:col-span-5 bg-white border border-orange-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-500/20">
                             <input type="text" id="newActivityColor" placeholder="Cth: linear-gradient(...)" value="linear-gradient(to bottom right, #fff7ed, #ffedd5, #fed7aa)" class="sm:col-span-5 bg-white border border-orange-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-500/20">
-                            <button onclick="addNewActivity()" class="sm:col-span-2 px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition flex items-center justify-center space-x-1.5 shadow-sm">
+                            <button onclick="addNewActivity()" class="sm:col-span-2 px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition flex items-center justify-center space-x-1.5 shadow-sm cursor-pointer">
                                 <i data-lucide="plus" class="w-4 h-4"></i>
                                 <span>Tambah</span>
                             </button>
@@ -357,7 +357,7 @@
                         <div class="relative">
                             <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Filter Berdasarkan Kegiatan</label>
                             <div id="dropdown-filter" class="relative">
-                                <button type="button" onclick="toggleCustomDropdown('filter')" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-700 flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-orange-500/20 transition">
+                                <button type="button" onclick="toggleCustomDropdown('filter')" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-700 flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-orange-500/20 transition cursor-pointer">
                                     <span id="selected-filter-text">Semua</span>
                                     <i data-lucide="chevron-down" id="icon-filter" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-300"></i>
                                 </button>
@@ -367,15 +367,15 @@
                         </div>
                         
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2">
-                            <button onclick="exportToExcel()" class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition flex items-center justify-center space-x-2 shadow-sm">
+                            <button onclick="exportToExcel()" class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition flex items-center justify-center space-x-2 shadow-sm cursor-pointer">
                                 <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
                                 <span>Download Excel (.xlsx)</span>
                             </button>
-                            <button onclick="exportToCSV()" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition flex items-center justify-center space-x-2 shadow-sm">
+                            <button onclick="exportToCSV()" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition flex items-center justify-center space-x-2 shadow-sm cursor-pointer">
                                 <i data-lucide="file-text" class="w-4 h-4"></i>
                                 <span>Download CSV (.csv)</span>
                             </button>
-                            <button onclick="exportToPDF()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition flex items-center justify-center space-x-2 shadow-sm">
+                            <button onclick="exportToPDF()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition flex items-center justify-center space-x-2 shadow-sm cursor-pointer">
                                 <i data-lucide="file-code" class="w-4 h-4"></i>
                                 <span>Download PDF (.pdf)</span>
                             </button>
@@ -404,6 +404,42 @@
             </div>
         </main>
 
+        <!-- Tombol Mengambang (Floating Button) untuk Lapor Bug ke Telegram -->
+        <button onclick="openReportModal()" class="fixed bottom-6 right-6 z-40 bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-4 py-3 rounded-full shadow-lg flex items-center space-x-2 transition-all cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            <span>Lapor Bug / Masalah</span>
+        </button>
+
+        <!-- Modal Laporan Bug Telegram -->
+        <div id="reportModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 hidden p-4">
+            <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 relative">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-bold text-gray-800">Kirim Masalah / Bug ke Telegram</h3>
+                    <button onclick="closeReportModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold cursor-pointer">&times;</button>
+                </div>
+                
+                <form id="reportForm" onsubmit="submitReportToTelegram(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Nama / Peran Anda</label>
+                        <input type="text" id="reporterName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Contoh: Daffa / Pengurus LKEI">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Detail Kendala / Bug</label>
+                        <textarea id="reportMessage" rows="4" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Jelaskan masalah yang ditemukan pada web..."></textarea>
+                    </div>
+                    
+                    <div id="reportStatus" class="text-sm text-center hidden"></div>
+
+                    <div class="flex justify-end space-x-2 pt-2">
+                        <button type="button" onclick="closeReportModal()" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg font-medium transition-all cursor-pointer text-sm">Batal</button>
+                        <button type="submit" id="submitReportBtn" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-medium transition-all cursor-pointer text-sm">Kirim Laporan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
         <!-- Footer -->
         <footer class="border-t border-slate-200/80 bg-white/50 backdrop-blur-sm py-6 mt-12">
             <div class="max-w-4xl mx-auto px-4 text-center text-xs text-slate-500">
@@ -414,7 +450,8 @@
 
     <!-- JavaScript -->
     <script>
-        const SCRIPT_URL = "GANTI_DENGAN_URL_DEPLOYMENT_APPS_SCRIPT_ANDA";
+        // URL Google Apps Script yang sudah dimasukkan
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz6iqy_ZTKDqdRwEVPJlBmfv5U2H4sjDAnRJ83ox6FAD80aLcvKsIlx4acx2z5UNPG0/exec";
         
         let globalActivities = [];
         let globalAttendanceData = [];
@@ -595,7 +632,7 @@
                             <span class="w-4 h-4 rounded-full shadow-sm flex-shrink-0 border border-slate-200" style="background: ${act.color};"></span>
                             <span class="font-medium text-slate-700 truncate">${act.nama}</span>
                         </div>
-                        <button onclick="deleteActivity(${index})" class="text-rose-600 hover:text-rose-800 p-1 transition flex-shrink-0" title="Hapus Kegiatan">
+                        <button onclick="deleteActivity(${index})" class="text-rose-600 hover:text-rose-800 p-1 transition flex-shrink-0 cursor-pointer" title="Hapus Kegiatan">
                             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>
@@ -710,13 +747,13 @@
             if (tabName === 'dashboard') {
                 dashboardTab.classList.remove('hidden');
                 adminTab.classList.add('hidden');
-                navDashboard.className = "px-3 py-2 rounded-2xl text-xs font-medium transition-all duration-300 flex items-center space-x-1.5 bg-orange-50 text-orange-700 shadow-sm";
-                navAdmin.className = "px-3 py-2 rounded-2xl text-xs font-medium transition-all duration-300 flex items-center space-x-1.5 text-slate-600 hover:bg-slate-100";
+                navDashboard.className = "px-3 py-2 rounded-2xl text-xs font-medium transition-all duration-300 flex items-center space-x-1.5 bg-orange-50 text-orange-700 shadow-sm cursor-pointer";
+                navAdmin.className = "px-3 py-2 rounded-2xl text-xs font-medium transition-all duration-300 flex items-center space-x-1.5 text-slate-600 hover:bg-slate-100 cursor-pointer";
             } else {
                 dashboardTab.classList.add('hidden');
                 adminTab.classList.remove('hidden');
-                navAdmin.className = "px-3 py-2 rounded-2xl text-xs font-medium transition-all duration-300 flex items-center space-x-1.5 bg-orange-50 text-orange-700 shadow-sm";
-                navDashboard.className = "px-3 py-2 rounded-2xl text-xs font-medium transition-all duration-300 flex items-center space-x-1.5 text-slate-600 hover:bg-slate-100";
+                navAdmin.className = "px-3 py-2 rounded-2xl text-xs font-medium transition-all duration-300 flex items-center space-x-1.5 bg-orange-50 text-orange-700 shadow-sm cursor-pointer";
+                navDashboard.className = "px-3 py-2 rounded-2xl text-xs font-medium transition-all duration-300 flex items-center space-x-1.5 text-slate-600 hover:bg-slate-100 cursor-pointer";
             }
             lucide.createIcons();
         }
@@ -738,6 +775,60 @@
                 toast.classList.remove('translate-y-0', 'opacity-100');
                 toast.classList.add('-translate-y-10', 'opacity-0', 'pointer-events-none');
             }, 4000);
+        }
+
+        // Fungsi Modal Laporan Bug ke Telegram
+        function openReportModal() {
+            document.getElementById('reportModal').classList.remove('hidden');
+        }
+
+        function closeReportModal() {
+            document.getElementById('reportModal').classList.add('hidden');
+            document.getElementById('reportForm').reset();
+            document.getElementById('reportStatus').classList.add('hidden');
+        }
+
+        async function submitReportToTelegram(e) {
+            e.preventDefault();
+            const name = document.getElementById('reporterName').value;
+            const message = document.getElementById('reportMessage').value;
+            const btn = document.getElementById('submitReportBtn');
+            const status = document.getElementById('reportStatus');
+
+            btn.disabled = true;
+            btn.textContent = 'Mengirim...';
+            status.classList.add('hidden');
+
+            const payload = {
+                action: 'kirimLaporanBug',
+                name: name,
+                message: message
+            };
+
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                status.textContent = 'Laporan berhasil terkirim ke Telegram!';
+                status.className = 'text-sm text-center text-emerald-600 font-medium';
+                status.classList.remove('hidden');
+                setTimeout(() => {
+                    closeReportModal();
+                    btn.disabled = false;
+                    btn.textContent = 'Kirim Laporan';
+                }, 2000);
+            } catch (error) {
+                console.error('Error:', error);
+                status.textContent = 'Gagal mengirim laporan. Coba lagi.';
+                status.className = 'text-sm text-center text-red-600 font-medium';
+                status.classList.remove('hidden');
+                btn.disabled = false;
+                btn.textContent = 'Kirim Laporan';
+            }
         }
 
         async function submitAttendance(event) {
