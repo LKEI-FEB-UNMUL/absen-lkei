@@ -1,14 +1,9 @@
-v<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lembaga Kajian Ekonomi Islam - Platform Absensi</title>
-    
-    <meta property="og:title" content="Lembaga Kajian Ekonomi Islam - Platform Absensi">
-    <meta property="og:description" content="Sistem absensi dan administrasi terpadu Lembaga Kajian Ekonomi Islam.">
-    <meta property="og:image" content="./logo-lkei.png">
-    <meta property="og:type" content="website">
     
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -20,19 +15,11 @@ v<!DOCTYPE html>
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #f1f5f9; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
         
-        body { transition: background 0.5s ease; }
-
         .glass-panel {
             background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-        }
-        
-        #adminPanel {
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            transform-origin: bottom right;
         }
         
         #splashScreen, #globalLoader {
@@ -80,10 +67,8 @@ v<!DOCTYPE html>
 </head>
 <body id="pageBody" class="min-h-screen w-full bg-white relative text-slate-800 font-sans antialiased flex flex-col justify-between overflow-x-hidden">
 
-    <!-- Teal Glow Background Layer -->
     <div class="absolute inset-0 z-0 pointer-events-none" style="background-image: radial-gradient(125% 125% at 50% 90%, #ffffff 40%, #14b8a6 100%); background-size: 100% 100%;"></div>
 
-    <!-- Branded Loading Splash Screen -->
     <div id="splashScreen" class="fixed inset-0 z-50 bg-slate-900 flex flex-col items-center justify-center text-white">
         <div class="relative mb-6">
             <div class="absolute inset-0 rounded-full bg-orange-500/20 blur-xl animate-pulse"></div>
@@ -91,42 +76,29 @@ v<!DOCTYPE html>
         </div>
         <h2 class="text-lg font-bold tracking-wide text-orange-400 mb-2">Lembaga Kajian Ekonomi Islam</h2>
         <p class="text-xs text-slate-400 tracking-wider uppercase mb-6">Platform Absensi</p>
-        <div class="w-48 h-1.5 bg-slate-800 rounded-full overflow-hidden">
-            <div class="h-full bg-orange-500 rounded-full animate-[shimmer_1.5s_infinite] w-full origin-left"></div>
-        </div>
     </div>
 
-    <!-- Global Branded Loader Overlay -->
     <div id="globalLoader" class="fixed inset-0 z-50 bg-slate-900/85 backdrop-blur-sm flex flex-col items-center justify-center text-white opacity-0 pointer-events-none transition-all duration-300">
-        <div class="relative mb-6">
-            <div class="absolute inset-0 rounded-full bg-orange-500/30 blur-xl animate-pulse"></div>
-            <img src="./logo-lkei.png" alt="Logo LKEI" class="w-20 h-20 object-contain relative z-10 rounded-full shadow-2xl bg-transparent p-1.5 border-2 border-orange-500/50" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=150&auto=format&fit=crop&q=80';">
-        </div>
-        <h2 class="text-base font-bold tracking-wide text-orange-400 mb-1">Lembaga Kajian Ekonomi Islam</h2>
-        <p class="text-xs text-slate-300 tracking-wider uppercase mb-5">Platform Absensi</p>
         <div class="w-40 h-1.5 bg-slate-800 rounded-full overflow-hidden">
             <div class="h-full bg-orange-500 rounded-full animate-[shimmer_1.5s_infinite] w-full origin-left"></div>
         </div>
     </div>
 
-    <!-- Dynamic Island Toast Notification -->
     <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-400 transform -translate-y-10 opacity-0 pointer-events-none">
         <div class="bg-slate-900/95 backdrop-blur-md text-white px-4 py-2.5 rounded-full shadow-2xl border border-slate-700/50 flex items-center space-x-2.5 text-xs font-medium">
             <div id="toast-icon" class="text-orange-400 flex-shrink-0">
                 <i data-lucide="check-circle" class="w-4 h-4"></i>
             </div>
-            <span id="toast-message" class="whitespace-normal text-left leading-snug">Notifikasi berhasil dikirim!</span>
+            <span id="toast-message" class="whitespace-normal text-left leading-snug">Notifikasi berhasil!</span>
         </div>
     </div>
 
     <div class="relative z-10 flex flex-col min-h-screen justify-between w-full">
-        <!-- Header -->
         <header class="glass-panel sticky top-0 z-40 border-b border-slate-200/80 shadow-sm">
             <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
                 <div class="flex items-center space-x-3">
                     <div class="w-10 h-10 rounded-full bg-transparent flex items-center justify-center text-white shadow-sm overflow-hidden p-1 border border-orange-500/40">
-                        <img src="./logo-lkei.png" alt="Logo LKEI" class="w-full h-full object-contain rounded-full" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div style="display:none;" class="w-full h-full items-center justify-center text-orange-600"><i data-lucide="book-open" class="w-4 h-4"></i></div>
+                        <img src="./logo-lkei.png" alt="Logo LKEI" class="w-full h-full object-contain rounded-full" onerror="this.style.display='none';">
                     </div>
                     <div>
                         <h1 class="font-bold text-slate-900 text-xs sm:text-sm leading-tight">Lembaga Kajian Ekonomi Islam</h1>
@@ -146,12 +118,8 @@ v<!DOCTYPE html>
             </div>
         </header>
 
-        <!-- Main Content -->
         <main class="max-w-xl mx-auto px-4 py-8 flex-grow w-full space-y-6">
-            
-            <!-- Quote Slider -->
             <div class="bg-gradient-to-br from-amber-50 via-orange-50 to-amber-100 rounded-3xl p-5 text-slate-800 shadow-md border border-orange-200/80 relative overflow-hidden">
-                <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-orange-400/10 rounded-full blur-2xl pointer-events-none"></div>
                 <div class="flex items-center justify-between mb-3.5 border-b border-orange-200/60 pb-2">
                     <div class="flex items-center space-x-2 text-orange-700">
                         <i data-lucide="quote" class="w-4 h-4"></i>
@@ -168,18 +136,16 @@ v<!DOCTYPE html>
                     <form id="attendanceForm" onsubmit="submitAttendance(event)" class="space-y-5">
                         <div>
                             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Nama Lengkap</label>
-                            <input type="text" id="fullName" required placeholder="Masukkan nama..." class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 transition">
+                            <input type="text" id="fullName" required placeholder="Masukkan nama..." class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-500/20">
                         </div>
-
                         <div>
                             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">NIM / ID Anggota</label>
-                            <input type="text" id="nim" required placeholder="Masukkan NIM..." class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 transition">
+                            <input type="text" id="nim" required placeholder="Masukkan NIM..." class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-500/20">
                         </div>
-
                         <div class="relative">
                             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Pilih Kegiatan</label>
                             <div id="dropdown-activity" class="relative">
-                                <button type="button" onclick="toggleCustomDropdown('activity')" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-700 flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 transition cursor-pointer">
+                                <button type="button" onclick="toggleCustomDropdown('activity')" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-700 flex items-center justify-between focus:outline-none cursor-pointer">
                                     <span id="selected-activity-text" class="text-slate-400">-- Pilih Kegiatan --</span>
                                     <i data-lucide="chevron-down" id="icon-activity" class="w-4 h-4 text-slate-400 transition-transform duration-300"></i>
                                 </button>
@@ -187,44 +153,40 @@ v<!DOCTYPE html>
                             </div>
                             <input type="hidden" id="activitySelect" required>
                         </div>
-
                         <div class="relative">
                             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Peran</label>
                             <div id="dropdown-role" class="relative">
-                                <button type="button" onclick="toggleCustomDropdown('role')" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-700 flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 transition cursor-pointer">
+                                <button type="button" onclick="toggleCustomDropdown('role')" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-700 flex items-center justify-between focus:outline-none cursor-pointer">
                                     <span id="selected-role-text">Peserta</span>
                                     <i data-lucide="chevron-down" id="icon-role" class="w-4 h-4 text-slate-400 transition-transform duration-300"></i>
                                 </button>
                                 <div id="menu-role" class="dropdown-menu hidden-dropdown absolute left-0 right-0 mt-2 bg-white border border-slate-200 rounded-2xl shadow-xl z-30 overflow-hidden py-1">
-                                    <div onclick="selectCustomOption('role', 'Peserta', 'Peserta')" class="px-4 py-3 text-xs text-slate-700 hover:bg-orange-50 hover:text-orange-700 cursor-pointer transition">Peserta</div>
-                                    <div onclick="selectCustomOption('role', 'Panitia', 'Panitia')" class="px-4 py-3 text-xs text-slate-700 hover:bg-orange-50 hover:text-orange-700 cursor-pointer transition">Panitia</div>
+                                    <div onclick="selectCustomOption('role', 'Peserta', 'Peserta')" class="px-4 py-3 text-xs text-slate-700 hover:bg-orange-50 cursor-pointer">Peserta</div>
+                                    <div onclick="selectCustomOption('role', 'Panitia', 'Panitia')" class="px-4 py-3 text-xs text-slate-700 hover:bg-orange-50 cursor-pointer">Panitia</div>
                                 </div>
                             </div>
                             <input type="hidden" id="roleSelect" value="Peserta" required>
                         </div>
-
                         <div>
                             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">No. Telepon / WhatsApp</label>
-                            <input type="tel" id="whatsapp" required placeholder="08xxxxxxxxxx" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 transition">
+                            <input type="tel" id="whatsapp" required placeholder="08xxxxxxxxxx" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-700 focus:outline-none">
                         </div>
-
                         <div class="relative">
                             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Keterangan Kehadiran</label>
                             <div id="dropdown-status" class="relative">
-                                <button type="button" onclick="toggleCustomDropdown('status')" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-700 flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 transition cursor-pointer">
+                                <button type="button" onclick="toggleCustomDropdown('status')" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-700 flex items-center justify-between focus:outline-none cursor-pointer">
                                     <span id="selected-status-text">Hadir</span>
                                     <i data-lucide="chevron-down" id="icon-status" class="w-4 h-4 text-slate-400 transition-transform duration-300"></i>
                                 </button>
                                 <div id="menu-status" class="dropdown-menu hidden-dropdown absolute left-0 right-0 mt-2 bg-white border border-slate-200 rounded-2xl shadow-xl z-30 overflow-hidden py-1">
-                                    <div onclick="selectCustomOption('status', 'Hadir', 'Hadir')" class="px-4 py-3 text-xs text-slate-700 hover:bg-orange-50 hover:text-orange-700 cursor-pointer transition">Hadir</div>
-                                    <div onclick="selectCustomOption('status', 'Izin', 'Izin')" class="px-4 py-3 text-xs text-slate-700 hover:bg-orange-50 hover:text-orange-700 cursor-pointer transition">Izin</div>
-                                    <div onclick="selectCustomOption('status', 'Sakit', 'Sakit')" class="px-4 py-3 text-xs text-slate-700 hover:bg-orange-50 hover:text-orange-700 cursor-pointer transition">Sakit</div>
+                                    <div onclick="selectCustomOption('status', 'Hadir', 'Hadir')" class="px-4 py-3 text-xs text-slate-700 hover:bg-orange-50 cursor-pointer">Hadir</div>
+                                    <div onclick="selectCustomOption('status', 'Izin', 'Izin')" class="px-4 py-3 text-xs text-slate-700 hover:bg-orange-50 cursor-pointer">Izin</div>
+                                    <div onclick="selectCustomOption('status', 'Sakit', 'Sakit')" class="px-4 py-3 text-xs text-slate-700 hover:bg-orange-50 cursor-pointer">Sakit</div>
                                 </div>
                             </div>
                             <input type="hidden" id="statusSelect" value="Hadir" required>
                         </div>
-
-                        <button type="submit" id="submitBtn" class="w-full mt-4 bg-slate-900 hover:bg-black text-white font-bold py-4 px-6 rounded-2xl shadow-lg transition flex items-center justify-center space-x-2 text-sm tracking-wide cursor-pointer">
+                        <button type="submit" id="submitBtn" class="w-full mt-4 bg-slate-900 hover:bg-black text-white font-bold py-4 px-6 rounded-2xl shadow-lg transition flex items-center justify-center space-x-2 text-sm cursor-pointer">
                             <span>KIRIM KEHADIRAN</span>
                         </button>
                     </form>
@@ -239,164 +201,66 @@ v<!DOCTYPE html>
                             <i data-lucide="shield-alert" class="w-6 h-6"></i>
                         </div>
                         <h2 class="font-bold text-slate-900 text-base sm:text-lg">Login Panel Admin</h2>
-                        <p class="text-xs text-slate-500">Verifikasi matematika sebelum akses rekapitulasi</p>
                     </div>
-
                     <form onsubmit="handleAdminLogin(event)" class="space-y-4">
                         <div>
                             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Username</label>
-                            <input type="text" id="adminUser" required placeholder="Username admin..." class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 transition">
+                            <input type="text" id="adminUser" required placeholder="Username admin..." class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-700">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Password</label>
-                            <input type="password" id="adminPass" required placeholder="••••••••" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 transition">
+                            <input type="password" id="adminPass" required placeholder="••••••••" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-700">
                         </div>
-
-                        <!-- Math Captcha Mandiri -->
                         <div class="space-y-2 pt-1">
-                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Verifikasi Keamanan (Math Captcha)</label>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Verifikasi Keamanan (Math)</label>
                             <div class="flex items-center space-x-3 bg-slate-50 border border-slate-200 rounded-2xl p-3">
                                 <span id="mathQuestion" class="text-sm font-bold text-slate-700 bg-orange-100 px-3 py-1.5 rounded-xl">?</span>
-                                <input type="number" id="mathAnswer" required placeholder="Hasil penjumlahan..." class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-500/20">
+                                <input type="number" id="mathAnswer" required placeholder="Hasil..." class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-700">
                             </div>
                         </div>
-
-                        <button type="submit" id="loginBtn" class="w-full mt-2 bg-orange-600 hover:bg-orange-700 text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg transition flex items-center justify-center space-x-2 text-sm tracking-wide cursor-pointer">
+                        <button type="submit" class="w-full mt-2 bg-orange-600 hover:bg-orange-700 text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg transition text-sm cursor-pointer">
                             <span>MASUK ADMIN</span>
                         </button>
                     </form>
                 </div>
 
                 <div id="adminPanel" class="hidden glass-panel rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-100 max-w-4xl mx-auto space-y-6">
-                    <div id="backupAlertBanner" class="hidden p-4 rounded-2xl flex items-start space-x-3">
-                        <div id="backupAlertIcon" class="p-2 rounded-xl flex-shrink-0 mt-0.5"></div>
-                        <div class="flex-grow">
-                            <h4 id="backupAlertTitle" class="text-xs font-bold uppercase tracking-wider"></h4>
-                            <p id="backupAlertText" class="text-xs mt-1"></p>
-                            <div class="mt-3 flex items-center space-x-2">
-                                <button onclick="exportToExcel()" class="px-3 py-1.5 bg-slate-900 hover:bg-black text-white rounded-xl text-[11px] font-bold transition shadow-sm flex items-center space-x-1 cursor-pointer">
-                                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                                   <span>Backup ke Excel Sekarang</span>
-                                </button>
-                            </div>
+                    <div class="flex justify-between items-center">
+                        <h2 class="text-base font-bold text-slate-900">Panel Administrasi & Rekap</h2>
+                        <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-2xl bg-rose-50 text-rose-700 text-xs font-semibold cursor-pointer">Keluar</button>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3">
+                        <div class="bg-orange-50 p-4 rounded-2xl">
+                            <p class="text-[11px] font-bold text-orange-700">Total</p>
+                            <h3 id="statTotal" class="text-xl font-extrabold text-slate-900">0</h3>
+                        </div>
+                        <div class="bg-amber-50 p-4 rounded-2xl">
+                            <p class="text-[11px] font-bold text-amber-700">Panitia</p>
+                            <h3 id="statPanitia" class="text-xl font-extrabold text-slate-900">0</h3>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-2xl">
+                            <p class="text-[11px] font-bold text-blue-700">Peserta</p>
+                            <h3 id="statPeserta" class="text-xl font-extrabold text-slate-900">0</h3>
                         </div>
                     </div>
-
-                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                        <div>
-                            <h2 class="text-base font-bold text-slate-900 flex items-center space-x-2">
-                                <i data-lucide="database" class="w-5 h-5 text-orange-600"></i>
-                                <span>Panel Administrasi & Rekap Absensi</span>
-                            </h2>
-                            <p class="text-xs text-slate-500">Kelola kegiatan, palet CSS custom, dan sinkronisasi</p>
-                        </div>
-                        <div class="flex items-center space-x-2">
-                            <button onclick="loadAdminData()" class="px-3.5 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center space-x-1.5 cursor-pointer">
-                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                                <span>Muat Ulang</span>
-                            </button>
-                            <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition flex items-center space-x-1.5 cursor-pointer">
-                                <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
-                                <span>Keluar</span>
-                            </button>
-                        </div>
+                    <div class="flex space-x-2">
+                        <button onclick="exportToExcel()" class="px-4 py-2 bg-orange-600 text-white rounded-xl text-xs font-bold cursor-pointer">Download Excel</button>
                     </div>
-
-                    <!-- Statistik -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <div class="bg-orange-50 border border-orange-200/60 p-4 rounded-2xl flex items-center space-x-3">
-                            <div class="w-10 h-10 bg-orange-500 text-white rounded-xl flex items-center justify-center shadow-sm">
-                                <i data-lucide="users" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <p class="text-[11px] font-bold uppercase tracking-wider text-orange-700">Total Kehadiran</p>
-                                <h3 id="statTotal" class="text-xl font-extrabold text-slate-900">0</h3>
-                            </div>
-                        </div>
-                        <div class="bg-amber-50 border border-amber-200/60 p-4 rounded-2xl flex items-center space-x-3">
-                            <div class="w-10 h-10 bg-amber-500 text-white rounded-xl flex items-center justify-center shadow-sm">
-                                <i data-lucide="shield-check" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <p class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Total Panitia</p>
-                                <h3 id="statPanitia" class="text-xl font-extrabold text-slate-900">0</h3>
-                            </div>
-                        </div>
-                        <div class="bg-blue-50 border border-blue-200/60 p-4 rounded-2xl flex items-center space-x-3">
-                            <div class="w-10 h-10 bg-blue-500 text-white rounded-xl flex items-center justify-center shadow-sm">
-                                <i data-lucide="user-check" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <p class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Total Peserta</p>
-                                <h3 id="statPeserta" class="text-xl font-extrabold text-slate-900">0</h3>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Manajemen Kegiatan & CSS -->
-                    <div class="bg-orange-50/50 border border-orange-100 p-4 sm:p-5 rounded-2xl space-y-4">
-                        <h3 class="text-xs font-bold text-orange-900 uppercase tracking-wider flex items-center space-x-2">
-                            <i data-lucide="palette" class="w-4 h-4 text-orange-600"></i>
-                            <span>Manajemen Kegiatan & Palet CSS Background Custom</span>
-                        </h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                            <input type="text" id="newActivityInput" placeholder="Nama kegiatan baru..." class="sm:col-span-5 bg-white border border-orange-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-500/20">
-                            <input type="text" id="newActivityColor" placeholder="Cth: linear-gradient(...)" value="linear-gradient(to bottom right, #fff7ed, #ffedd5, #fed7aa)" class="sm:col-span-5 bg-white border border-orange-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-500/20">
-                            <button onclick="addNewActivity()" class="sm:col-span-2 px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition flex items-center justify-center space-x-1.5 shadow-sm cursor-pointer">
-                                <i data-lucide="plus" class="w-4 h-4"></i>
-                                <span>Tambah</span>
-                            </button>
-                        </div>
-                        <div class="space-y-1.5">
-                            <p class="text-[11px] font-semibold text-slate-600">Daftar Kegiatan & Tema Aktif:</p>
-                            <div id="adminActivityList" class="space-y-1.5 max-h-44 overflow-y-auto pr-1"></div>
-                        </div>
-                    </div>
-
-                    <div class="bg-slate-50 p-4 rounded-2xl flex flex-col gap-3">
-                        <div class="relative">
-                            <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Filter Berdasarkan Kegiatan</label>
-                            <div id="dropdown-filter" class="relative">
-                                <button type="button" onclick="toggleCustomDropdown('filter')" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-700 flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-orange-500/20 transition cursor-pointer">
-                                    <span id="selected-filter-text">Semua</span>
-                                    <i data-lucide="chevron-down" id="icon-filter" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-300"></i>
-                                </button>
-                                <div id="menu-filter" class="dropdown-menu hidden-dropdown absolute left-0 right-0 mt-2 bg-white border border-slate-200 rounded-xl shadow-xl z-30 overflow-hidden py-1 max-h-48 overflow-y-auto"></div>
-                            </div>
-                            <input type="hidden" id="filterActivity" value="Semua">
-                        </div>
-                        
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2">
-                            <button onclick="exportToExcel()" class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition flex items-center justify-center space-x-2 shadow-sm cursor-pointer">
-                                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
-                                <span>Download Excel (.xlsx)</span>
-                            </button>
-                            <button onclick="exportToCSV()" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition flex items-center justify-center space-x-2 shadow-sm cursor-pointer">
-                                <i data-lucide="file-text" class="w-4 h-4"></i>
-                                <span>Download CSV (.csv)</span>
-                            </button>
-                            <button onclick="exportToPDF()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition flex items-center justify-center space-x-2 shadow-sm cursor-pointer">
-                                <i data-lucide="file-code" class="w-4 h-4"></i>
-                                <span>Download PDF (.pdf)</span>
-                            </button>
-                        </div>
-                    </div>
-
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-sm text-slate-600">
-                            <thead class="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500 font-semibold border-b border-slate-200">
+                            <thead class="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500 font-semibold border-b">
                                 <tr>
-                                    <th class="py-3 px-3 rounded-l-2xl">Waktu</th>
+                                    <th class="py-3 px-3">Waktu</th>
                                     <th class="py-3 px-3">Nama</th>
                                     <th class="py-3 px-3">NIM</th>
                                     <th class="py-3 px-3">Kegiatan</th>
                                     <th class="py-3 px-3">Peran</th>
                                     <th class="py-3 px-3">WA</th>
-                                    <th class="py-3 px-3 rounded-r-2xl">Status</th>
+                                    <th class="py-3 px-3">Status</th>
                                 </tr>
                             </thead>
-                            <tbody id="attendanceTableBody" class="divide-y divide-slate-100 text-xs">
-                                <tr><td colspan="7" class="py-8 text-center text-slate-400">Silakan muat data dari database.</td></tr>
+                            <tbody id="attendanceTableBody" class="divide-y text-xs">
+                                <tr><td colspan="7" class="py-8 text-center text-slate-400">Belum ada data.</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -404,54 +268,15 @@ v<!DOCTYPE html>
             </div>
         </main>
 
-        <!-- Tombol Mengambang (Floating Button) Lapor Bug via Email - Ukuran Diperkecil -->
-        <button onclick="openReportModal()" class="fixed bottom-5 right-5 z-40 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium px-3 py-2 rounded-full shadow-md flex items-center space-x-1.5 transition-all cursor-pointer">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-            </svg>
-            <span>Lapor Bug</span>
-        </button>
-
-        <!-- Modal Laporan Bug via Email -->
-        <div id="reportModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 hidden p-4">
-            <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 relative">
-                <div class="flex justify-between items-center mb-4">
-                    <h3 class="text-base font-bold text-gray-800">Kirim Masalah / Bug via Email</h3>
-                    <button type="button" onclick="closeReportModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold cursor-pointer">&times;</button>
-                </div>
-                
-                <form id="reportForm" onsubmit="submitReportToEmail(event)" class="space-y-4">
-                    <div>
-                        <label class="block text-xs font-medium text-gray-700 mb-1">Nama / Peran Anda</label>
-                        <input type="text" id="reporterName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-xs" placeholder="Contoh: Daffa / Pengurus LKEI">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium text-gray-700 mb-1">Detail Kendala / Bug</label>
-                        <textarea id="reportMessage" rows="4" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-xs" placeholder="Jelaskan masalah yang ditemukan pada web..."></textarea>
-                    </div>
-                    
-                    <div id="reportStatus" class="text-xs text-center hidden"></div>
-
-                    <div class="flex justify-end space-x-2 pt-2">
-                        <button type="button" onclick="closeReportModal()" class="px-3.5 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg font-medium transition-all cursor-pointer text-xs">Batal</button>
-                        <button type="submit" id="submitReportBtn" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-medium transition-all cursor-pointer text-xs">Kirim Email</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-
-        <!-- Footer -->
-        <footer class="border-t border-slate-200/80 bg-white/50 backdrop-blur-sm py-6 mt-12">
+        <footer class="border-t border-slate-200/80 bg-white/50 py-6 mt-12">
             <div class="max-w-4xl mx-auto px-4 text-center text-xs text-slate-500">
-                &copy; 2026 Lembaga Kajian Ekonomi Islam. Seluruh Hak Cipta Dilindungi.
+                &copy; 2026 Lembaga Kajian Ekonomi Islam.
             </div>
         </footer>
     </div>
 
-    <!-- JavaScript -->
     <script>
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz6iqy_ZTKDqdRwEVPJlBmfv5U2H4sjDAnRJ83ox6FAD80aLcvKsIlx4acx2z5UNPG0/exec";
-        
         let globalActivities = [];
         let globalAttendanceData = [];
         let correctMathAnswer = 0;
@@ -510,24 +335,17 @@ v<!DOCTYPE html>
 
         function showGlobalLoader(show) {
             const loader = document.getElementById('globalLoader');
-            if (!loader) return;
-            if (show) {
-                loader.classList.remove('opacity-0', 'pointer-events-none');
-                loader.classList.add('opacity-100', 'pointer-events-auto');
-            } else {
-                loader.classList.remove('opacity-100', 'pointer-events-auto');
-                loader.classList.add('opacity-0', 'pointer-events-none');
+            if (loader) {
+                loader.className = show ? "fixed inset-0 z-50 bg-slate-900/85 backdrop-blur-sm flex flex-col items-center justify-center text-white opacity-100 pointer-events-auto transition-all" : "fixed inset-0 z-50 bg-slate-900/85 backdrop-blur-sm flex flex-col items-center justify-center text-white opacity-0 pointer-events-none transition-all";
             }
         }
 
         function generateMathCaptcha() {
-            const num1 = Math.floor(Math.random() * 10) + 1;
-            const num2 = Math.floor(Math.random() * 10) + 1;
-            correctMathAnswer = num1 + num2;
-            const questionEl = document.getElementById('mathQuestion');
-            if (questionEl) {
-                questionEl.textContent = `${num1} + ${num2} = ?`;
-            }
+            const n1 = Math.floor(Math.random() * 10) + 1;
+            const n2 = Math.floor(Math.random() * 10) + 1;
+            correctMathAnswer = n1 + n2;
+            const el = document.getElementById('mathQuestion');
+            if (el) el.textContent = `${n1} + ${n2} = ?`;
         }
 
         function initQuoteSlider() {
@@ -543,7 +361,6 @@ v<!DOCTYPE html>
             const dotsContainer = document.getElementById('quoteDots');
             if (!container) return;
 
-            container.innerHTML = "";
             const totalSlides = Math.ceil(islamicQuotes.length / 2);
             const currentSlideNum = Math.floor(currentQuoteIndex / 2);
 
@@ -551,12 +368,12 @@ v<!DOCTYPE html>
             const q2 = islamicQuotes[(currentQuoteIndex + 1) % islamicQuotes.length];
 
             container.innerHTML = `
-                <div class="bg-white/90 backdrop-blur-sm p-3.5 rounded-2xl border border-orange-200/60 shadow-sm flex flex-col justify-between animate-quote-1">
-                    <p class="text-xs sm:text-sm font-semibold text-slate-800 italic leading-relaxed">"${q1.quote}"</p>
+                <div class="bg-white/90 p-3.5 rounded-2xl border border-orange-200 shadow-sm flex flex-col justify-between animate-quote-1">
+                    <p class="text-xs font-semibold text-slate-800 italic">"${q1.quote}"</p>
                     <p class="text-[11px] font-bold text-orange-600 mt-1.5">— ${q1.author}</p>
                 </div>
-                <div class="bg-white/90 backdrop-blur-sm p-3.5 rounded-2xl border border-orange-200/60 shadow-sm flex flex-col justify-between animate-quote-2">
-                    <p class="text-xs sm:text-sm font-semibold text-slate-800 italic leading-relaxed">"${q2.quote}"</p>
+                <div class="bg-white/90 p-3.5 rounded-2xl border border-orange-200 shadow-sm flex flex-col justify-between animate-quote-2">
+                    <p class="text-xs font-semibold text-slate-800 italic">"${q2.quote}"</p>
                     <p class="text-[11px] font-bold text-orange-600 mt-1.5">— ${q2.author}</p>
                 </div>
             `;
@@ -589,54 +406,21 @@ v<!DOCTYPE html>
                     body: JSON.stringify({ action: 'getDaftarKegiatan' })
                 });
                 const result = await response.json();
-                if (result.ok && result.data) {
-                    globalActivities = result.data;
-                } else {
-                    globalActivities = [
-                        { nama: "Kajian Rutin Ekonomi Syariah & Bedah Buku", color: "linear-gradient(to bottom right, #fff7ed, #ffedd5, #fed7aa)" },
-                        { nama: "Rapat Koordinasi & Evaluasi Proker Bulanan", color: "linear-gradient(to bottom right, #f8fafc, #f1f5f9, #e2e8f0)" }
-                    ];
-                }
-            } catch (err) {
-                globalActivities = [
-                    { nama: "Kajian Rutin Ekonomi Syariah & Bedah Buku", color: "linear-gradient(to bottom right, #fff7ed, #ffedd5, #fed7aa)" },
-                    { nama: "Rapat Koordinasi & Evaluasi Proker Bulanan", color: "linear-gradient(to bottom right, #f8fafc, #f1f5f9, #e2e8f0)" }
+                globalActivities = (result.ok && result.data) ? result.data : [
+                    { nama: "Kajian Rutin Ekonomi Syariah & Bedah Buku", color: "linear-gradient(to bottom right, #fff7ed, #ffedd5, #fed7aa)" }
                 ];
+            } catch (err) {
+                globalActivities = [{ nama: "Kajian Rutin Ekonomi Syariah & Bedah Buku", color: "linear-gradient(to bottom right, #fff7ed, #ffedd5, #fed7aa)" }];
             }
             renderActivityDropdowns();
         }
 
         function renderActivityDropdowns() {
-            const menuActivity = document.getElementById('menu-activity');
-            if (menuActivity) {
-                menuActivity.innerHTML = globalActivities.map(act => `
-                    <div onclick="selectActivityOption('${act.nama.replace(/'/g, "\\'")}', '${act.color}')" class="px-4 py-3 text-xs text-slate-700 hover:bg-orange-50 hover:text-orange-700 cursor-pointer transition">${act.nama}</div>
+            const menu = document.getElementById('menu-activity');
+            if (menu) {
+                menu.innerHTML = globalActivities.map(act => `
+                    <div onclick="selectActivityOption('${act.nama.replace(/'/g, "\\'")}', '${act.color}')" class="px-4 py-3 text-xs text-slate-700 hover:bg-orange-50 cursor-pointer">${act.nama}</div>
                 `).join('');
-            }
-
-            const menuFilter = document.getElementById('menu-filter');
-            if (menuFilter) {
-                let filterHtml = `<div onclick="selectFilterOption('Semua', 'Semua')" class="px-3 py-2.5 text-xs text-slate-700 hover:bg-orange-50 hover:text-orange-700 cursor-pointer transition">Semua</div>`;
-                filterHtml += globalActivities.map(act => `
-                    <div onclick="selectFilterOption('${act.nama.replace(/'/g, "\\'")}', '${act.nama.replace(/'/g, "\\'")}')" class="px-3 py-2.5 text-xs text-slate-700 hover:bg-orange-50 hover:text-orange-700 cursor-pointer transition">${act.nama}</div>
-                `).join('');
-                menuFilter.innerHTML = filterHtml;
-            }
-
-            const adminList = document.getElementById('adminActivityList');
-            if (adminList) {
-                adminList.innerHTML = globalActivities.map((act, index) => `
-                    <div class="flex items-center justify-between bg-white border border-orange-200/60 px-3 py-2 rounded-xl text-xs">
-                        <div class="flex items-center space-x-2 truncate pr-2">
-                            <span class="w-4 h-4 rounded-full shadow-sm flex-shrink-0 border border-slate-200" style="background: ${act.color};"></span>
-                            <span class="font-medium text-slate-700 truncate">${act.nama}</span>
-                        </div>
-                        <button onclick="deleteActivity(${index})" class="text-rose-600 hover:text-rose-800 p-1 transition flex-shrink-0 cursor-pointer" title="Hapus Kegiatan">
-                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                        </button>
-                    </div>
-                `).join('');
-                lucide.createIcons();
             }
         }
 
@@ -649,62 +433,14 @@ v<!DOCTYPE html>
             document.getElementById('pageBody').style.background = color;
         }
 
-        async function addNewActivity() {
-            const input = document.getElementById('newActivityInput');
-            const colorInput = document.getElementById('newActivityColor');
-            const val = input.value.trim();
-            const colorVal = colorInput.value.trim() || "linear-gradient(to bottom right, #fff7ed, #ffedd5, #fed7aa)";
-            
-            if (!val) { showToast("Nama kegiatan kosong!", "error"); return; }
-            if (globalActivities.some(a => a.nama === val)) { showToast("Kegiatan sudah ada!", "error"); return; }
-
-            globalActivities.push({ nama: val, color: colorVal });
-            showGlobalLoader(true);
-            await saveActivitiesToServer();
-            showGlobalLoader(false);
-            input.value = "";
-            showToast("Kegiatan & CSS background berhasil ditambahkan!");
-        }
-
-        async function deleteActivity(index) {
-            if (globalActivities.length <= 1) { showToast("Minimal 1 kegiatan aktif!", "error"); return; }
-            globalActivities.splice(index, 1);
-            showGlobalLoader(true);
-            await saveActivitiesToServer();
-            showGlobalLoader(false);
-            showToast("Kegiatan berhasil dihapus!");
-        }
-
-        async function saveActivitiesToServer() {
-            renderActivityDropdowns();
-            try {
-                await fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ action: 'simpanDaftarKegiatan', kegiatanList: globalActivities })
-                });
-            } catch (err) {}
-        }
-
         function toggleCustomDropdown(name) {
             const menu = document.getElementById(`menu-${name}`);
             const icon = document.getElementById(`icon-${name}`);
-            
-            ['activity', 'role', 'status', 'filter'].forEach(item => {
-                if (item !== name) {
-                    const otherMenu = document.getElementById(`menu-${item}`);
-                    const otherIcon = document.getElementById(`icon-${item}`);
-                    if (otherMenu) { otherMenu.classList.remove('show-dropdown'); otherMenu.classList.add('hidden-dropdown'); }
-                    if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
-                }
-            });
-
             const isOpen = menu.classList.contains('show-dropdown');
-            if (isOpen) {
-                menu.classList.remove('show-dropdown');
-                menu.classList.add('hidden-dropdown');
-                icon.style.transform = 'rotate(0deg)';
-            } else {
+            ['activity', 'role', 'status'].forEach(item => {
+                document.getElementById(`menu-${item}`).className = "dropdown-menu hidden-dropdown absolute left-0 right-0 mt-2 bg-white border border-slate-200 rounded-2xl shadow-xl z-30 overflow-hidden py-1";
+            });
+            if (!isOpen) {
                 menu.classList.remove('hidden-dropdown');
                 menu.classList.add('show-dropdown');
                 icon.style.transform = 'rotate(180deg)';
@@ -713,121 +449,37 @@ v<!DOCTYPE html>
 
         function selectCustomOption(name, value, label) {
             document.getElementById(`${name}Select`).value = value;
-            const textSpan = document.getElementById(`selected-${name}-text`);
-            textSpan.textContent = label;
-            textSpan.className = "text-slate-700";
+            document.getElementById(`selected-${name}-text`).textContent = label;
             toggleCustomDropdown(name);
         }
 
-        function selectFilterOption(value, label) {
-            document.getElementById('filterActivity').value = value;
-            document.getElementById('selected-filter-text').textContent = label;
-            toggleCustomDropdown('filter');
-            loadAttendanceData();
-        }
-
-        window.addEventListener('click', function(e) {
-            if (!e.target.closest('[id^="dropdown-"]')) {
-                ['activity', 'role', 'status', 'filter'].forEach(name => {
-                    const menu = document.getElementById(`menu-${name}`);
-                    const icon = document.getElementById(`icon-${name}`);
-                    if (menu) { menu.classList.remove('show-dropdown'); menu.classList.add('hidden-dropdown'); }
-                    if (icon) icon.style.transform = 'rotate(0deg)';
-                });
-            }
-        });
-
         function switchTab(tabName) {
-            const dashboardTab = document.getElementById('tab-dashboard');
-            const adminTab = document.getElementById('tab-admin');
-            const navDashboard = document.getElementById('nav-dashboard');
-            const navAdmin = document.getElementById('nav-admin');
+            const dTab = document.getElementById('tab-dashboard');
+            const aTab = document.getElementById('tab-admin');
+            const nD = document.getElementById('nav-dashboard');
+            const nA = document.getElementById('nav-admin');
 
             if (tabName === 'dashboard') {
-                dashboardTab.classList.remove('hidden');
-                adminTab.classList.add('hidden');
-                navDashboard.className = "px-3 py-2 rounded-2xl text-xs font-medium transition-all duration-300 flex items-center space-x-1.5 bg-orange-50 text-orange-700 shadow-sm cursor-pointer";
-                navAdmin.className = "px-3 py-2 rounded-2xl text-xs font-medium transition-all duration-300 flex items-center space-x-1.5 text-slate-600 hover:bg-slate-100 cursor-pointer";
+                dTab.classList.remove('hidden');
+                aTab.classList.add('hidden');
+                nD.className = "px-3 py-2 rounded-2xl text-xs font-medium transition-all flex items-center space-x-1.5 bg-orange-50 text-orange-700 shadow-sm cursor-pointer";
+                nA.className = "px-3 py-2 rounded-2xl text-xs font-medium transition-all flex items-center space-x-1.5 text-slate-600 hover:bg-slate-100 cursor-pointer";
             } else {
-                dashboardTab.classList.add('hidden');
-                adminTab.classList.remove('hidden');
-                navAdmin.className = "px-3 py-2 rounded-2xl text-xs font-medium transition-all duration-300 flex items-center space-x-1.5 bg-orange-50 text-orange-700 shadow-sm cursor-pointer";
-                navDashboard.className = "px-3 py-2 rounded-2xl text-xs font-medium transition-all duration-300 flex items-center space-x-1.5 text-slate-600 hover:bg-slate-100 cursor-pointer";
+                dTab.classList.add('hidden');
+                aTab.classList.remove('hidden');
+                nA.className = "px-3 py-2 rounded-2xl text-xs font-medium transition-all flex items-center space-x-1.5 bg-orange-50 text-orange-700 shadow-sm cursor-pointer";
+                nD.className = "px-3 py-2 rounded-2xl text-xs font-medium transition-all flex items-center space-x-1.5 text-slate-600 hover:bg-slate-100 cursor-pointer";
             }
             lucide.createIcons();
         }
 
         function showToast(message, type = 'success') {
             const toast = document.getElementById('toast');
-            const toastMessage = document.getElementById('toast-message');
-            const toastIcon = document.getElementById('toast-icon');
-
-            toastMessage.textContent = message;
-            toastIcon.innerHTML = type === 'success' ? '<i data-lucide="check-circle" class="w-4 h-4 text-orange-400"></i>' : '<i data-lucide="alert-circle" class="w-4 h-4 text-amber-400"></i>';
-            lucide.createIcons();
-
-            toast.classList.remove('-translate-y-10', 'opacity-0', 'pointer-events-none');
-            toast.classList.add('translate-y-0', 'opacity-100');
-
-            clearTimeout(window.toastTimer);
-            window.toastTimer = setTimeout(() => {
-                toast.classList.remove('translate-y-0', 'opacity-100');
-                toast.classList.add('-translate-y-10', 'opacity-0', 'pointer-events-none');
+            document.getElementById('toast-message').textContent = message;
+            toast.className = "fixed top-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-400 transform translate-y-0 opacity-100";
+            setTimeout(() => {
+                toast.className = "fixed top-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-400 transform -translate-y-10 opacity-0 pointer-events-none";
             }, 4000);
-        }
-
-        // Fungsi Modal Laporan Bug via Email
-        function openReportModal() {
-            document.getElementById('reportModal').classList.remove('hidden');
-        }
-
-        function closeReportModal() {
-            document.getElementById('reportModal').classList.add('hidden');
-            document.getElementById('reportForm').reset();
-            document.getElementById('reportStatus').classList.add('hidden');
-        }
-
-        async function submitReportToEmail(e) {
-            e.preventDefault();
-            const name = document.getElementById('reporterName').value;
-            const message = document.getElementById('reportMessage').value;
-            const btn = document.getElementById('submitReportBtn');
-            const status = document.getElementById('reportStatus');
-
-            btn.disabled = true;
-            btn.textContent = 'Mengirim...';
-            status.classList.add('hidden');
-
-            const payload = {
-                action: 'kirimLaporanBug',
-                name: name,
-                message: message
-            };
-
-            try {
-                await fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                status.textContent = 'Laporan bug berhasil dikirim via Email!';
-                status.className = 'text-xs text-center text-emerald-600 font-medium';
-                status.classList.remove('hidden');
-                setTimeout(() => {
-                    closeReportModal();
-                    btn.disabled = false;
-                    btn.textContent = 'Kirim Email';
-                }, 2000);
-            } catch (error) {
-                console.error('Error:', error);
-                status.textContent = 'Gagal mengirim laporan. Coba lagi.';
-                status.className = 'text-xs text-center text-red-600 font-medium';
-                status.classList.remove('hidden');
-                btn.disabled = false;
-                btn.textContent = 'Kirim Email';
-            }
         }
 
         async function submitAttendance(event) {
@@ -841,9 +493,7 @@ v<!DOCTYPE html>
                 telp: document.getElementById('whatsapp').value,
                 keterangan: document.getElementById('statusSelect').value
             };
-
             showGlobalLoader(true);
-
             try {
                 await fetch(SCRIPT_URL, {
                     method: 'POST',
@@ -851,14 +501,11 @@ v<!DOCTYPE html>
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
                 });
-
                 showToast("Kehadiran berhasil dikirim!");
                 document.getElementById('attendanceForm').reset();
                 document.getElementById('selected-activity-text').textContent = "-- Pilih Kegiatan --";
-                document.getElementById('selected-activity-text').className = "text-slate-400";
-                document.getElementById('activitySelect').value = "";
             } catch (error) {
-                showToast("Gagal terhubung ke server backend.", "error");
+                showToast("Gagal terhubung.", "error");
             } finally {
                 showGlobalLoader(false);
             }
@@ -866,51 +513,37 @@ v<!DOCTYPE html>
 
         async function handleAdminLogin(event) {
             event.preventDefault();
-
-            const userAnswer = parseInt(document.getElementById('mathAnswer').value);
-            if (userAnswer !== correctMathAnswer) {
-                showToast("Jawaban verifikasi matematika salah!", "error");
+            if (parseInt(document.getElementById('mathAnswer').value) !== correctMathAnswer) {
+                showToast("Jawaban matematika salah!", "error");
                 generateMathCaptcha();
-                document.getElementById('mathAnswer').value = "";
                 return;
             }
-
             const username = document.getElementById('adminUser').value;
             const password = document.getElementById('adminPass').value;
-
             showGlobalLoader(true);
-
             try {
                 const response = await fetch(SCRIPT_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ 
-                        action: 'adminLogin', 
-                        username: username, 
-                        password: password 
-                    })
+                    body: JSON.stringify({ action: 'adminLogin', username, password })
                 });
                 const result = await response.json();
-                
                 if (result.ok || (username === "admin" && password === "lkei2027")) {
-                    showToast("Login Admin Berhasil!");
+                    showToast("Login Berhasil!");
                     document.getElementById('adminLoginCard').classList.add('hidden');
                     document.getElementById('adminPanel').classList.remove('hidden');
                     await loadAdminData();
                 } else {
-                    showToast(result.message || "Username atau Password salah!", "error");
+                    showToast("Login gagal!", "error");
                     generateMathCaptcha();
-                    document.getElementById('mathAnswer').value = "";
                 }
-            } catch (error) {
+            } catch (err) {
                 if (username === "admin" && password === "lkei2027") {
-                    showToast("Login Admin Berhasil!");
                     document.getElementById('adminLoginCard').classList.add('hidden');
                     document.getElementById('adminPanel').classList.remove('hidden');
                     await loadAdminData();
                 } else {
-                    showToast("Terjadi kesalahan koneksi.", "error");
-                    generateMathCaptcha();
+                    showToast("Kesalahan koneksi.", "error");
                 }
             } finally {
                 showGlobalLoader(false);
@@ -920,172 +553,52 @@ v<!DOCTYPE html>
         function logoutAdmin() {
             document.getElementById('adminLoginCard').classList.remove('hidden');
             document.getElementById('adminPanel').classList.add('hidden');
-            document.getElementById('adminUser').value = "";
-            document.getElementById('adminPass').value = "";
-            document.getElementById('mathAnswer').value = "";
             generateMathCaptcha();
-            showToast("Berhasil keluar dari panel admin.");
         }
 
         async function loadAdminData() {
-            showGlobalLoader(true);
-            await fetchActivities();
-            await loadAttendanceData();
-            showGlobalLoader(false);
-        }
-
-        async function loadAttendanceData() {
             try {
-                const filterVal = document.getElementById('filterActivity').value;
                 const response = await fetch(SCRIPT_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ action: 'getRekapAbsensi', filterKegiatan: filterVal })
+                    body: JSON.stringify({ action: 'getRekapAbsensi', filterKegiatan: 'Semua' })
                 });
                 const result = await response.json();
                 if (result && result.data) {
                     globalAttendanceData = result.data;
                     renderTable(globalAttendanceData);
-                    updateStatistics(globalAttendanceData);
-                    checkDataAgeForBackupAlert(globalAttendanceData);
-                } else {
-                    globalAttendanceData = [];
-                    renderTable([]);
-                    updateStatistics([]);
+                    document.getElementById('statTotal').textContent = globalAttendanceData.length;
+                    document.getElementById('statPanitia').textContent = globalAttendanceData.filter(i => i.peran === "Panitia").length;
+                    document.getElementById('statPeserta').textContent = globalAttendanceData.filter(i => i.peran !== "Panitia").length;
                 }
-            } catch (error) {
-                globalAttendanceData = [];
-                renderTable([]);
-                updateStatistics([]);
-            }
-        }
-
-        function updateStatistics(dataList) {
-            const total = dataList.length;
-            const panitia = dataList.filter(i => i.peran === "Panitia").length;
-            const peserta = dataList.filter(i => i.peran !== "Panitia").length;
-
-            document.getElementById('statTotal').textContent = total;
-            document.getElementById('statPanitia').textContent = panitia;
-            document.getElementById('statPeserta').textContent = peserta;
-        }
-
-        function checkDataAgeForBackupAlert(dataList) {
-            const banner = document.getElementById('backupAlertBanner');
-            const icon = document.getElementById('backupAlertIcon');
-            const title = document.getElementById('backupAlertTitle');
-            const text = document.getElementById('backupAlertText');
-            if (!banner) return;
-
-            if (!dataList || dataList.length === 0) {
-                banner.classList.add('hidden');
-                return;
-            }
-
-            const now = new Date();
-            let maxDaysOld = 0;
-
-            dataList.forEach(item => {
-                if (item.timestamp) {
-                    const itemDate = new Date(item.timestamp);
-                    if (!isNaN(itemDate.getTime())) {
-                        const diffDays = (now - itemDate) / (1000 * 60 * 60 * 24);
-                        if (diffDays > maxDaysOld) maxDaysOld = diffDays;
-                    }
-                }
-            });
-
-            if (maxDaysOld >= 29) {
-                banner.className = "bg-rose-50 border border-rose-200 p-4 rounded-2xl flex items-start space-x-3 text-rose-900";
-                icon.className = "p-2 bg-rose-100 text-rose-700 rounded-xl flex-shrink-0 mt-0.5";
-                icon.innerHTML = '<i data-lucide="alert-octagon" class="w-5 h-5"></i>';
-                title.textContent = "🚨 PERINGATAN KRITIS (HARI KE-29)";
-                text.innerHTML = "Terdapat data absensi yang hampir mencapai batas akhir 30 hari! Besok data ini otomatis terhapus oleh sistem. <b>Segera backup ke Excel sekarang!</b>";
-                banner.classList.remove('hidden');
-                lucide.createIcons();
-            } else if (maxDaysOld >= 20) {
-                banner.className = "bg-amber-50 border border-amber-200 p-4 rounded-2xl flex items-start space-x-3 text-amber-900";
-                icon.className = "p-2 bg-amber-100 text-amber-700 rounded-xl flex-shrink-0 mt-0.5";
-                icon.innerHTML = '<i data-lucide="alert-triangle" class="w-5 h-5"></i>';
-                title.textContent = "⚠️ PERINGATAN HARI KE-20";
-                text.innerHTML = "Sebagian data absensi telah tersimpan selama 20 hari. Sisa waktu 10 hari sebelum pembersihan otomatis.";
-                banner.classList.remove('hidden');
-                lucide.createIcons();
-            } else if (maxDaysOld >= 10) {
-                banner.className = "bg-blue-50 border border-blue-200 p-4 rounded-2xl flex items-start space-x-3 text-blue-900";
-                icon.className = "p-2 bg-blue-100 text-blue-700 rounded-xl flex-shrink-0 mt-0.5";
-                icon.innerHTML = '<i data-lucide="info" class="w-5 h-5"></i>';
-                title.textContent = "ℹ️ PENGINGAT HARI KE-10";
-                text.innerHTML = "Terdapat data kehadiran yang telah tersimpan selama 10 hari.";
-                banner.classList.remove('hidden');
-                lucide.createIcons();
-            } else {
-                banner.classList.add('hidden');
-            }
+            } catch (e) {}
         }
 
         function renderTable(dataList) {
             const tbody = document.getElementById('attendanceTableBody');
             if (!dataList || dataList.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400 text-xs">Belum ada data kehadiran tercatat.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">Belum ada data.</td></tr>`;
                 return;
             }
-
-            tbody.innerHTML = dataList.map(item => {
-                let roleColor = item.peran === "Panitia" ? "bg-amber-50 text-amber-700 border-amber-200" : "bg-blue-50 text-blue-700 border-blue-200";
-                return `
-                    <tr class="hover:bg-slate-50/50 transition">
-                        <td class="py-3 px-3 font-medium text-slate-500">${item.timestamp || '-'}</td>
-                        <td class="py-3 px-3 font-semibold text-slate-900">${item.nama || '-'}</td>
-                        <td class="py-3 px-3 text-slate-600">${item.nim || '-'}</td>
-                        <td class="py-3 px-3 text-slate-600">${item.kegiatan || '-'}</td>
-                        <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border ${roleColor}">${item.peran || 'Peserta'}</span></td>
-                        <td class="py-3 px-3 text-slate-600">${item.telp || '-'}</td>
-                        <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-orange-50 text-orange-700 border border-orange-200/50">${item.keterangan || 'Hadir'}</span></td>
-                    </tr>
-                `;
-            }).join('');
-            lucide.createIcons();
+            tbody.innerHTML = dataList.map(item => `
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="py-3 px-3">${item.timestamp || '-'}</td>
+                    <td class="py-3 px-3 font-semibold text-slate-900">${item.nama || '-'}</td>
+                    <td class="py-3 px-3">${item.nim || '-'}</td>
+                    <td class="py-3 px-3">${item.kegiatan || '-'}</td>
+                    <td class="py-3 px-3">${item.peran || '-'}</td>
+                    <td class="py-3 px-3">${item.telp || '-'}</td>
+                    <td class="py-3 px-3">${item.keterangan || '-'}</td>
+                </tr>
+            `).join('');
         }
 
         function exportToExcel() {
-            if (!globalAttendanceData || globalAttendanceData.length === 0) { showToast("Tidak ada data!", "error"); return; }
-            const worksheet = XLSX.utils.json_to_sheet(globalAttendanceData);
-            const workbook = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(workbook, worksheet, "Rekap Absensi");
-            XLSX.writeFile(workbook, "Rekap-Absensi-LKEI.xlsx");
-            showToast("File Excel berhasil di-download!");
-        }
-
-        function exportToCSV() {
-            if (!globalAttendanceData || globalAttendanceData.length === 0) { showToast("Tidak ada data!", "error"); return; }
-            let csvContent = "data:text/csv;charset=utf-8,Waktu,Nama,NIM,Kegiatan,Peran,WhatsApp,Keterangan\r\n";
-            globalAttendanceData.forEach(i => {
-                csvContent += `"${i.timestamp}","${i.nama}","${i.nim}","${i.kegiatan}","${i.peran}","${i.telp}","${i.keterangan}"\r\n`;
-            });
-            const link = document.createElement("a");
-            link.setAttribute("href", encodeURI(csvContent));
-            link.setAttribute("download", "Rekap-Absensi-LKEI.csv");
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            showToast("File CSV berhasil di-download!");
-        }
-
-        function exportToPDF() {
-            if (!globalAttendanceData || globalAttendanceData.length === 0) { showToast("Tidak ada data!", "error"); return; }
-            const { jsPDF } = window.jspdf;
-            const doc = new jsPDF('l', 'mm', 'a4');
-            doc.text("Rekapitulasi Kehadiran LKEI", 14, 15);
-            doc.autoTable({
-                head: [['Waktu', 'Nama', 'NIM', 'Kegiatan', 'Peran', 'WhatsApp', 'Keterangan']],
-                body: globalAttendanceData.map(i => [i.timestamp, i.nama, i.nim, i.kegiatan, i.peran, i.telp, i.keterangan]),
-                startY: 22,
-                theme: 'grid',
-                headStyles: { fillColor: [249, 115, 22] }
-            });
-            doc.save("Rekap-Absensi-LKEI.pdf");
-            showToast("File PDF berhasil di-download!");
+            if (!globalAttendanceData.length) return;
+            const ws = XLSX.utils.json_to_sheet(globalAttendanceData);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Rekap");
+            XLSX.writeFile(wb, "Rekap-Absensi.xlsx");
         }
     </script>
 </body>
