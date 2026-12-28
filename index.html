@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+v<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -78,9 +78,10 @@
         <p class="text-xs text-slate-400 tracking-wider uppercase mb-6">Platform Absensi</p>
     </div>
 
-    <div id="globalLoader" class="fixed inset-0 z-50 bg-slate-900/85 backdrop-blur-sm flex flex-col items-center justify-center text-white opacity-0 pointer-events-none transition-all duration-300">
-        <div class="w-40 h-1.5 bg-slate-800 rounded-full overflow-hidden">
-            <div class="h-full bg-orange-500 rounded-full animate-[shimmer_1.5s_infinite] w-full origin-left"></div>
+    <div id="globalLoader" class="fixed inset-0 z-30 bg-white/40 backdrop-blur-[2px] flex flex-col items-center justify-center opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-slate-900/90 text-white px-6 py-4 rounded-2xl shadow-xl flex items-center space-x-3 border border-slate-700/50">
+            <div class="w-5 h-5 border-2 border-orange-500 border-t-transparent rounded-full animate-spin"></div>
+            <span class="text-xs font-semibold tracking-wide">Memproses data...</span>
         </div>
     </div>
 
@@ -229,6 +230,17 @@
                         <h2 class="text-base font-bold text-slate-900">Panel Administrasi & Rekap</h2>
                         <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-2xl bg-rose-50 text-rose-700 text-xs font-semibold cursor-pointer">Keluar</button>
                     </div>
+
+                    <!-- Manajemen Kegiatan Section -->
+                    <div class="bg-slate-50/80 p-4 rounded-2xl border border-slate-200/80 space-y-3">
+                        <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Manajemen Daftar Kegiatan</h3>
+                        <div id="adminActivityList" class="space-y-2 max-h-40 overflow-y-auto"></div>
+                        <div class="flex space-x-2 pt-2">
+                            <input type="text" id="newActivityInput" placeholder="Tambah nama kegiatan baru..." class="flex-grow bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-700 focus:outline-none">
+                            <button type="button" onclick="addNewActivity()" class="px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold cursor-pointer">Tambah</button>
+                        </div>
+                    </div>
+
                     <div class="grid grid-cols-3 gap-3">
                         <div class="bg-orange-50 p-4 rounded-2xl">
                             <p class="text-[11px] font-bold text-orange-700">Total</p>
@@ -243,9 +255,13 @@
                             <h3 id="statPeserta" class="text-xl font-extrabold text-slate-900">0</h3>
                         </div>
                     </div>
-                    <div class="flex space-x-2">
+
+                    <div class="flex flex-wrap gap-2">
                         <button onclick="exportToExcel()" class="px-4 py-2 bg-orange-600 text-white rounded-xl text-xs font-bold cursor-pointer">Download Excel</button>
+                        <button onclick="exportToCSV()" class="px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold cursor-pointer">Download CSV</button>
+                        <button onclick="exportToPDF()" class="px-4 py-2 bg-rose-600 text-white rounded-xl text-xs font-bold cursor-pointer">Download PDF</button>
                     </div>
+
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-sm text-slate-600">
                             <thead class="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500 font-semibold border-b">
@@ -336,7 +352,7 @@
         function showGlobalLoader(show) {
             const loader = document.getElementById('globalLoader');
             if (loader) {
-                loader.className = show ? "fixed inset-0 z-50 bg-slate-900/85 backdrop-blur-sm flex flex-col items-center justify-center text-white opacity-100 pointer-events-auto transition-all" : "fixed inset-0 z-50 bg-slate-900/85 backdrop-blur-sm flex flex-col items-center justify-center text-white opacity-0 pointer-events-none transition-all";
+                loader.className = show ? "fixed inset-0 z-30 bg-white/40 backdrop-blur-[2px] flex flex-col items-center justify-center opacity-100 pointer-events-auto transition-all" : "fixed inset-0 z-30 bg-white/40 backdrop-blur-[2px] flex flex-col items-center justify-center opacity-0 pointer-events-none transition-all";
             }
         }
 
@@ -413,6 +429,7 @@
                 globalActivities = [{ nama: "Kajian Rutin Ekonomi Syariah & Bedah Buku", color: "linear-gradient(to bottom right, #fff7ed, #ffedd5, #fed7aa)" }];
             }
             renderActivityDropdowns();
+            renderAdminActivityList();
         }
 
         function renderActivityDropdowns() {
@@ -422,6 +439,53 @@
                     <div onclick="selectActivityOption('${act.nama.replace(/'/g, "\\'")}', '${act.color}')" class="px-4 py-3 text-xs text-slate-700 hover:bg-orange-50 cursor-pointer">${act.nama}</div>
                 `).join('');
             }
+        }
+
+        function renderAdminActivityList() {
+            const listEl = document.getElementById('adminActivityList');
+            if (!listEl) return;
+            listEl.innerHTML = globalActivities.map((act, index) => `
+                <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200 text-xs">
+                    <span class="text-slate-700 font-medium truncate max-w-[260px]">${act.nama}</span>
+                    <button type="button" onclick="removeActivity(${index})" class="text-rose-600 hover:text-rose-800 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        async function addNewActivity() {
+            const input = document.getElementById('newActivityInput');
+            const val = input.value.trim();
+            if (!val) return;
+            globalActivities.push({ nama: val, color: "linear-gradient(to bottom right, #fff7ed, #ffedd5, #fed7aa)" });
+            input.value = "";
+            renderActivityDropdowns();
+            renderAdminActivityList();
+            await saveActivitiesToBackend();
+            showToast("Kegiatan ditambahkan!");
+        }
+
+        async function removeActivity(index) {
+            if (globalActivities.length <= 1) {
+                showToast("Minimal harus ada 1 kegiatan!", "error");
+                return;
+            }
+            globalActivities.splice(index, 1);
+            renderActivityDropdowns();
+            renderAdminActivityList();
+            await saveActivitiesToBackend();
+            showToast("Kegiatan dihapus!");
+        }
+
+        async function saveActivitiesToBackend() {
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'simpanDaftarKegiatan', kegiatanList: globalActivities })
+                });
+            } catch (e) {}
         }
 
         function selectActivityOption(name, color) {
@@ -599,6 +663,37 @@
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, "Rekap");
             XLSX.writeFile(wb, "Rekap-Absensi.xlsx");
+        }
+
+        function exportToCSV() {
+            if (!globalAttendanceData.length) return;
+            const ws = XLSX.utils.json_to_sheet(globalAttendanceData);
+            const csv = XLSX.utils.sheet_to_csv(ws);
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.setAttribute("download", "Rekap-Absensi.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function exportToPDF() {
+            if (!globalAttendanceData.length) return;
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF('l', 'mm', 'a4');
+            doc.text("Rekapitulasi Absensi LKEI", 14, 15);
+            const tableData = globalAttendanceData.map(item => [
+                item.timestamp, item.nama, item.nim, item.kegiatan, item.peran, item.telp, item.keterangan
+            ]);
+            doc.autoTable({
+                head: [['Waktu', 'Nama', 'NIM', 'Kegiatan', 'Peran', 'WA', 'Status']],
+                body: tableData,
+                startY: 20,
+                theme: 'grid',
+                styles: { fontSize: 8 }
+            });
+            doc.save("Rekap-Absensi.pdf");
         }
     </script>
 </body>
