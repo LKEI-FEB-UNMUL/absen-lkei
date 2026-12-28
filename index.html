@@ -417,9 +417,10 @@
             <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 relative">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-lg font-bold text-gray-800">Kirim Masalah / Bug ke Telegram</h3>
-                    <button onclick="closeReportModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold cursor-pointer">&times;</button>
+                    <button type="button" onclick="closeReportModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold cursor-pointer">&times;</button>
                 </div>
                 
+                <!-- Diperbaiki: Form menggunakan onsubmit dengan event preventDefault secara aman -->
                 <form id="reportForm" onsubmit="submitReportToTelegram(event)" class="space-y-4">
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Nama / Peran Anda</label>
