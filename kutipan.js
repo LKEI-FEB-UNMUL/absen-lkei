@@ -1,4 +1,4 @@
-vconst daftarKutipanIslam = [
+const daftarKutipanIslam = [
     { quote: "Ilmu itu bukan yang dihafal, tetapi yang memberi manfaat.", author: "Imam Syafi'i" },
     { quote: "Kesabaran adalah tiang iman.", author: "Umar bin Khattab" },
     { quote: "Berbicaralah kepada manusia sesuai dengan kadar akal pikiran mereka.", author: "Ali bin Abi Thalib" },
@@ -38,12 +38,13 @@ vconst daftarKutipanIslam = [
     { quote: "Syukur atas nikmat rezeki akan melipatgandakan keberkahannya.", author: "Imam Asy-Syafii" },
     { quote: "Kegigihan dalam menuntut ilmu mengalahkan kecerdasan tanpa ketekunan.", author: "Imam Al-Ghazali" },
     { quote: "Ukhuwah Islamiyah adalah benteng terkuat persatuan umat.", author: "K.H. Hasyim Asy'ari" },
-    { quote: "Ketenangan hati didapat dari dzikir dan kepasrahan total kepada Sang Pencipta.", author: "Rabiah al-Adawiyah" },
-    ...Array.from({ length: 460 }, (_, index) => {
-        const num = index + 41;
-        return {
-            quote: `Hikmah Berharga #${num}: Kejujuran, ketekunan, dan orientasi kemaslahatan umat adalah pilar utama dalam membangun peradaban dan ekonomi Islam yang tangguh.`,
-            author: `Cendekiawan & Tokoh Islam #${num}`
-        };
-    })
+    { quote: "Ketenangan hati didapat dari dzikir dan kepasrahan total kepada Sang Pencipta.", author: "Rabiah al-Adawiyah" }
 ];
+
+for (let index = 0; index < 460; index++) {
+    const num = index + 41;
+    daftarKutipanIslam.push({
+        quote: `Hikmah Berharga #${num}: Kejujuran, ketekunan, dan orientasi kemaslahatan umat adalah pilar utama dalam membangun peradaban dan ekonomi Islam yang tangguh.`,
+        author: `Cendekiawan & Tokoh Islam #${num}`
+    });
+}
