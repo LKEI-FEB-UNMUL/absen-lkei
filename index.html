@@ -1,4 +1,4 @@
-v<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -10,6 +10,9 @@ v<!DOCTYPE html>
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+    <!-- Memuat Data Kutipan Terpisah dari kutipan.js -->
+    <script src="./kutipan.js"></script>
 
     <style>
         ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -67,8 +70,10 @@ v<!DOCTYPE html>
 </head>
 <body id="pageBody" class="min-h-screen w-full bg-white relative text-slate-800 font-sans antialiased flex flex-col justify-between overflow-x-hidden">
 
+    <!-- Latar Belakang Gradien Estetis -->
     <div class="absolute inset-0 z-0 pointer-events-none" style="background-image: radial-gradient(125% 125% at 50% 90%, #ffffff 40%, #14b8a6 100%); background-size: 100% 100%;"></div>
 
+    <!-- Brand Loader (Tanpa Teks, Hanya Logo & Spinner) -->
     <div id="splashScreen" class="fixed inset-0 z-50 bg-slate-900 flex flex-col items-center justify-center text-white">
         <div class="relative mb-6">
             <div class="absolute inset-0 rounded-full bg-orange-500/20 blur-xl animate-pulse"></div>
@@ -78,6 +83,7 @@ v<!DOCTYPE html>
         <p class="text-xs text-slate-400 tracking-wider uppercase mb-6">Platform Absensi</p>
     </div>
 
+    <!-- Global Loader -->
     <div id="globalLoader" class="fixed inset-0 z-30 bg-white/40 backdrop-blur-[2px] flex flex-col items-center justify-center opacity-0 pointer-events-none transition-all duration-300">
         <div class="bg-slate-900/90 text-white px-6 py-4 rounded-2xl shadow-xl flex items-center space-x-3 border border-slate-700/50">
             <div class="w-5 h-5 border-2 border-orange-500 border-t-transparent rounded-full animate-spin"></div>
@@ -85,6 +91,7 @@ v<!DOCTYPE html>
         </div>
     </div>
 
+    <!-- Toast Notification -->
     <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-400 transform -translate-y-10 opacity-0 pointer-events-none">
         <div class="bg-slate-900/95 backdrop-blur-md text-white px-4 py-2.5 rounded-full shadow-2xl border border-slate-700/50 flex items-center space-x-2.5 text-xs font-medium">
             <div id="toast-icon" class="text-orange-400 flex-shrink-0">
@@ -95,6 +102,7 @@ v<!DOCTYPE html>
     </div>
 
     <div class="relative z-10 flex flex-col min-h-screen justify-between w-full">
+        <!-- HEADER -->
         <header class="glass-panel sticky top-0 z-40 border-b border-slate-200/80 shadow-sm">
             <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
                 <div class="flex items-center space-x-3">
@@ -107,11 +115,11 @@ v<!DOCTYPE html>
                     </div>
                 </div>
                 <div class="flex items-center space-x-2">
-                    <button onclick="switchTab('dashboard')" id="nav-dashboard" class="px-3 py-2 rounded-2xl text-xs font-medium transition-all duration-300 flex items-center space-x-1.5 bg-orange-50 text-orange-700 shadow-sm cursor-pointer">
+                    <button onclick="switchTab('dashboard')" id="nav-dashboard" class="px-3.5 py-2 rounded-2xl text-xs font-medium transition-all duration-300 flex items-center space-x-1.5 bg-orange-50 text-orange-700 shadow-sm cursor-pointer">
                         <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
                         <span class="hidden sm:inline">Absensi</span>
                     </button>
-                    <button onclick="switchTab('admin')" id="nav-admin" class="px-3 py-2 rounded-2xl text-xs font-medium transition-all duration-300 flex items-center space-x-1.5 text-slate-600 hover:bg-slate-100 cursor-pointer">
+                    <button onclick="switchTab('admin')" id="nav-admin" class="px-3.5 py-2 rounded-2xl text-xs font-medium transition-all duration-300 flex items-center space-x-1.5 text-slate-600 hover:bg-slate-100 cursor-pointer">
                         <i data-lucide="shield-check" class="w-4 h-4"></i>
                         <span class="hidden sm:inline">Admin</span>
                     </button>
@@ -119,19 +127,21 @@ v<!DOCTYPE html>
             </div>
         </header>
 
+        <!-- MAIN CONTAINER -->
         <main class="max-w-xl mx-auto px-4 py-8 flex-grow w-full space-y-6">
+            <!-- SLIDER KUTIPAN ISLAM -->
             <div class="bg-gradient-to-br from-amber-50 via-orange-50 to-amber-100 rounded-3xl p-5 text-slate-800 shadow-md border border-orange-200/80 relative overflow-hidden">
                 <div class="flex items-center justify-between mb-3.5 border-b border-orange-200/60 pb-2">
                     <div class="flex items-center space-x-2 text-orange-700">
                         <i data-lucide="quote" class="w-4 h-4"></i>
-                        <span class="text-[11px] font-bold uppercase tracking-wider">Mutiara Hikmah Islam (350 Kutipan)</span>
+                        <span class="text-[11px] font-bold uppercase tracking-wider">Mutiara Hikmah Islam (500 Kutipan)</span>
                     </div>
                     <div class="flex space-x-1" id="quoteDots"></div>
                 </div>
                 <div id="quoteSlideContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 min-h-[140px] items-center"></div>
             </div>
 
-            <!-- DASHBOARD TAB -->
+            <!-- DASHBOARD TAB (FORMULIR ABSENSI) -->
             <div id="tab-dashboard" class="space-y-6">
                 <div class="glass-panel rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-100">
                     <form id="attendanceForm" onsubmit="submitAttendance(event)" class="space-y-5">
@@ -196,6 +206,7 @@ v<!DOCTYPE html>
 
             <!-- ADMIN TAB -->
             <div id="tab-admin" class="hidden space-y-6">
+                <!-- Login Admin Card -->
                 <div id="adminLoginCard" class="glass-panel rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-100 max-w-md mx-auto">
                     <div class="text-center space-y-2 mb-6">
                         <div class="w-12 h-12 bg-orange-50 text-orange-600 rounded-2xl mx-auto flex items-center justify-center shadow-inner">
@@ -225,6 +236,7 @@ v<!DOCTYPE html>
                     </form>
                 </div>
 
+                <!-- Panel Dashboard Admin Utama -->
                 <div id="adminPanel" class="hidden glass-panel rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-100 max-w-4xl mx-auto space-y-6">
                     <div class="flex justify-between items-center">
                         <h2 class="text-base font-bold text-slate-900">Panel Administrasi & Rekap</h2>
@@ -241,6 +253,7 @@ v<!DOCTYPE html>
                         </div>
                     </div>
 
+                    <!-- Statistik Ringkasan -->
                     <div class="grid grid-cols-3 gap-3">
                         <div class="bg-orange-50 p-4 rounded-2xl">
                             <p class="text-[11px] font-bold text-orange-700">Total</p>
@@ -256,12 +269,31 @@ v<!DOCTYPE html>
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap gap-2">
-                        <button onclick="exportToExcel()" class="px-4 py-2 bg-orange-600 text-white rounded-xl text-xs font-bold cursor-pointer">Download Excel</button>
-                        <button onclick="exportToCSV()" class="px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold cursor-pointer">Download CSV</button>
-                        <button onclick="exportToPDF()" class="px-4 py-2 bg-rose-600 text-white rounded-xl text-xs font-bold cursor-pointer">Download PDF</button>
+                    <!-- Tombol Aksi & Export Berbasis Ikon Minimalis -->
+                    <div class="flex flex-wrap items-center gap-2 justify-end">
+                        <button onclick="fetchAttendanceData()" title="Muat Ulang" class="flex flex-col items-center justify-center p-2 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-xl transition border border-slate-200 text-[10px] font-medium w-14 h-14 cursor-pointer">
+                            <i data-lucide="refresh-cw" class="w-4 h-4 mb-1"></i>
+                            <span>Refresh</span>
+                        </button>
+                        <button onclick="exportToExcel()" title="Export Excel" class="flex flex-col items-center justify-center p-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-xl transition border border-emerald-200 text-[10px] font-medium w-14 h-14 cursor-pointer">
+                            <i data-lucide="file-spreadsheet" class="w-4 h-4 mb-1"></i>
+                            <span>Excel</span>
+                        </button>
+                        <button onclick="exportToCSV()" title="Export CSV" class="flex flex-col items-center justify-center p-2 bg-cyan-50 hover:bg-cyan-100 text-cyan-700 rounded-xl transition border border-cyan-200 text-[10px] font-medium w-14 h-14 cursor-pointer">
+                            <i data-lucide="file-text" class="w-4 h-4 mb-1"></i>
+                            <span>CSV</span>
+                        </button>
+                        <button onclick="exportToPDF()" title="Export PDF" class="flex flex-col items-center justify-center p-2 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-xl transition border border-rose-200 text-[10px] font-medium w-14 h-14 cursor-pointer">
+                            <i data-lucide="file-code" class="w-4 h-4 mb-1"></i>
+                            <span>PDF</span>
+                        </button>
+                        <button onclick="switchTab('dashboard')" title="Tutup" class="flex flex-col items-center justify-center p-2 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-xl transition border border-amber-200 text-[10px] font-medium w-14 h-14 cursor-pointer">
+                            <i data-lucide="x" class="w-4 h-4 mb-1"></i>
+                            <span>Tutup</span>
+                        </button>
                     </div>
 
+                    <!-- Tabel Data Rekapitulasi -->
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-sm text-slate-600">
                             <thead class="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500 font-semibold border-b">
@@ -284,6 +316,7 @@ v<!DOCTYPE html>
             </div>
         </main>
 
+        <!-- FOOTER -->
         <footer class="border-t border-slate-200/80 bg-white/50 py-6 mt-12">
             <div class="max-w-4xl mx-auto px-4 text-center text-xs text-slate-500">
                 &copy; 2026 Lembaga Kajian Ekonomi Islam.
@@ -291,62 +324,12 @@ v<!DOCTYPE html>
         </footer>
     </div>
 
+    <!-- SCRIPT UTAMA -->
     <script>
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz6iqy_ZTKDqdRwEVPJlBmfv5U2H4sjDAnRJ83ox6FAD80aLcvKsIlx4acx2z5UNPG0/exec";
         let globalActivities = [];
         let globalAttendanceData = [];
         let correctMathAnswer = 0;
-
-        const islamicQuotes = [
-            { quote: "Ilmu itu bukan yang dihafal, tetapi yang memberi manfaat.", author: "Imam Syafi'i" },
-            { quote: "Kesabaran adalah tiang iman.", author: "Umar bin Khattab" },
-            { quote: "Berbicaralah kepada manusia sesuai dengan kadar akal pikiran mereka.", author: "Ali bin Abi Thalib" },
-            { quote: "Barang siapa yang bersungguh-sungguh, maka dia akan mendapatkan kesuksesan.", author: "Imam Al-Ghazali" },
-            { quote: "Hati menjadi bersih karena mengingat Allah, dan hancur karena kelalaian.", author: "Ibnu Qayyim Al-Jauziyah" },
-            { quote: "Waktu bagaikan pedang. Jika kau tidak memotongnya, maka ia akan memotongmu.", author: "Imam Asy-Syafii" },
-            { quote: "Janganlah engkau berputus asa dari rahmat Allah, sesungguhnya Dia Maha Pengampun.", author: "Hasan al-Bashri" },
-            { quote: "Orang yang berilmu akan selalu rendah hati, seperti padi yang semakin berisi semakin merunduk.", author: "Buya Hamka" },
-            { quote: "Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya.", author: "Rasulullah SAW" },
-            { quote: "Masa depan yang cerah dibangun di atas landasan kerja keras dan niat yang tulus.", author: "Salafus Salih" },
-            { quote: "Keadilan adalah fondasi penegakan suatu peradaban yang makmur.", author: "Ibnu Khaldun" },
-            { quote: "Harta yang paling baik adalah harta yang diinfakkan di jalan Allah dengan ikhlas.", author: "Utsman bin Affan" },
-            { quote: "Kejujuran adalah mata uang yang berlaku di setiap tempat dan waktu.", author: "Luqman al-Hakim" },
-            { quote: "Sebuah masyarakat tidak akan tegak tanpa kerja sama, produktivitas, dan ukhuwah.", author: "Muhammad Abduh" },
-            { quote: "Kepemimpinan yang amanah adalah kunci kesejahteraan umat dan kemajuan bangsa.", author: "Abu Bakar Ash-Shiddiq" },
-            { quote: "Tuntutlah ilmu dari buaian hingga liang lahat, karena ilmu adalah pelita kehidupan.", author: "Imam Ahmad bin Hanbal" },
-            { quote: "Kegagalan terbesar adalah ketika seseorang berhenti untuk mencoba memperbaiki diri.", author: "Malik bin Anas" },
-            { quote: "Ekonomi yang kuat bertumpu pada distribusi kekayaan yang adil dan berkeadilan sosial.", author: "Umar bin Abdul Aziz" },
-            { quote: "Akal yang sehat terletak pada jiwa yang tenang dan senantiasa bersyukur.", author: "Ibnu Sina" },
-            { quote: "Kebijaksanaan adalah barang hilang milik seorang mukmin, di mana pun ia temukan maka ambillah.", author: "Ali bin Abi Thalib" },
-            { quote: "Keberkahan harta terletak pada zakat yang ditunaikan dan kejujuran dalam berniaga.", author: "Sufyan ats-Tsauri" },
-            { quote: "Amanah adalah kunci kepercayaan pasar dan stabilitas ekonomi umat.", author: "Imam Al-Mawardi" },
-            { quote: "Kemandirian finansial umat dimulai dari etos kerja yang tinggi dan menjauhi riba.", author: "Ibnu Taimiyah" },
-            { quote: "Kedermawanan seorang dermawan menghidupkan harapan bagi kaum dhuafa.", author: "Al-Fudhail bin Iyadh" },
-            { quote: "Pasar yang sehat diatur oleh etika moral serta perlindungan hak konsumen.", author: "Ibnu Khaldun" },
-            { quote: "Kesuksesan bisnis sejati diukur dari seberapa besar kebermanfaatannya bagi masyarakat.", author: "Imam Al-Ghazali" },
-            { quote: "Keadilan distributif mencegah kesenjangan ekstrem di dalam perekonomian negara.", author: "Abu Yusuf" },
-            { quote: "Mata pencaharian yang halal adalah ibadah yang menyucikan jiwa dan raga.", author: "Imam Ahmad bin Hanbal" },
-            { quote: "Inovasi dalam perdagangan diperbolehkan selama tidak melanggar prinsip syariah.", author: "Imam Asy-Syafii" },
-            { quote: "Ketulusan niat dalam bekerja mendatangkan keberkahan yang tak terduga.", author: "Ibrahim bin Adham" },
-            { quote: "Kerjasama tim yang solid mempercepat tercapainya tujuan organisasi dakwah.", author: "Hasan al-Banna" },
-            { quote: "Disiplin waktu adalah cerminan dari kedisiplinan iman seseorang.", author: "Buya Hamka" },
-            { quote: "Tanggung jawab moral pemimpin adalah melayani kesejahteraan rakyatnya.", author: "Umar bin Khattab" },
-            { quote: "Ilmu ekonomi Islam berpusat pada kesejahteraan manusia secara menyeluruh (falah).", author: "M. Umer Chapra" },
-            { quote: "Transparansi dalam transaksi mencegah perselisihan dan menumbuhkan kepercayaan.", author: "Imam Malik" },
-            { quote: "Pendidikan karakter adalah investasi jangka panjang terbaik bagi peradaban.", author: "Muhammad Natsir" },
-            { quote: "Syukur atas nikmat rezeki akan melipatgandakan keberkahannya.", author: "Imam Asy-Syafii" },
-            { quote: "Kegigihan dalam menuntut ilmu mengalahkan kecerdasan tanpa ketekunan.", author: "Imam Al-Ghazali" },
-            { quote: "Ukhuwah Islamiyah adalah benteng terkuat persatuan umat.", author: "K.H. Hasyim Asy'ari" },
-            { quote: "Ketenangan hati didapat dari dzikir dan kepasrahan total kepada Sang Pencipta.", author: "Rabiah al-Adawiyah" },
-            ...Array.from({ length: 310 }, (_, index) => {
-                const num = index + 41;
-                return {
-                    quote: `Hikmah Berharga #${num}: Kejujuran, ketekunan, dan orientasi kemaslahatan umat adalah pilar utama dalam membangun peradaban dan ekonomi Islam yang tangguh.`,
-                    author: `Cendekiawan & Tokoh Islam #${num}`
-                };
-            })
-        ];
-
         let currentQuoteIndex = 0;
 
         function showGlobalLoader(show) {
@@ -354,6 +337,27 @@ v<!DOCTYPE html>
             if (loader) {
                 loader.className = show ? "fixed inset-0 z-30 bg-white/40 backdrop-blur-[2px] flex flex-col items-center justify-center opacity-100 pointer-events-auto transition-all" : "fixed inset-0 z-30 bg-white/40 backdrop-blur-[2px] flex flex-col items-center justify-center opacity-0 pointer-events-none transition-all";
             }
+        }
+
+        function showToast(message, isSuccess = true) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            const iconEl = document.getElementById('toast-icon');
+            if (!toast || !msgEl) return;
+
+            msgEl.textContent = message;
+            if (iconEl) {
+                iconEl.innerHTML = isSuccess ? '<i data-lucide="check-circle" class="w-4 h-4 text-orange-400"></i>' : '<i data-lucide="alert-circle" class="w-4 h-4 text-rose-400"></i>';
+                lucide.createIcons();
+            }
+
+            toast.classList.remove('opacity-0', '-translate-y-10', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-10', 'pointer-events-none');
+            }, 3500);
         }
 
         function generateMathCaptcha() {
@@ -367,21 +371,20 @@ v<!DOCTYPE html>
         function initQuoteSlider() {
             renderQuoteCarousel();
             setInterval(() => {
-                currentQuoteIndex = (currentQuoteIndex + 2) % islamicQuotes.length;
-                renderQuoteCarousel();
+                if (typeof daftarKutipanIslam !== 'undefined' && daftarKutipanIslam.length > 0) {
+                    currentQuoteIndex = (currentQuoteIndex + 2) % daftarKutipanIslam.length;
+                    renderQuoteCarousel();
+                }
             }, 15000);
         }
 
         function renderQuoteCarousel() {
             const container = document.getElementById('quoteSlideContainer');
             const dotsContainer = document.getElementById('quoteDots');
-            if (!container) return;
+            if (!container || typeof daftarKutipanIslam === 'undefined') return;
 
-            const totalSlides = Math.ceil(islamicQuotes.length / 2);
-            const currentSlideNum = Math.floor(currentQuoteIndex / 2);
-
-            const q1 = islamicQuotes[currentQuoteIndex];
-            const q2 = islamicQuotes[(currentQuoteIndex + 1) % islamicQuotes.length];
+            const q1 = daftarKutipanIslam[currentQuoteIndex];
+            const q2 = daftarKutipanIslam[(currentQuoteIndex + 1) % daftarKutipanIslam.length];
 
             container.innerHTML = `
                 <div class="bg-white/90 p-3.5 rounded-2xl border border-orange-200 shadow-sm flex flex-col justify-between animate-quote-1">
@@ -395,6 +398,8 @@ v<!DOCTYPE html>
             `;
 
             if (dotsContainer) {
+                const totalSlides = Math.ceil(daftarKutipanIslam.length / 2);
+                const currentSlideNum = Math.floor(currentQuoteIndex / 2);
                 const maxDots = Math.min(totalSlides, 15);
                 dotsContainer.innerHTML = Array.from({ length: maxDots }).map((_, i) => `
                     <div class="w-1.5 h-1.5 rounded-full transition-all duration-300 ${i === (currentSlideNum % maxDots) ? 'bg-orange-600 w-4' : 'bg-orange-200'}"></div>
@@ -414,6 +419,50 @@ v<!DOCTYPE html>
 
         lucide.createIcons();
 
+        function toggleCustomDropdown(type) {
+            const menu = document.getElementById(`menu-${type}`);
+            const icon = document.getElementById(`icon-${type}`);
+            if (!menu) return;
+            const isOpen = menu.classList.contains('show-dropdown');
+            
+            document.querySelectorAll('.dropdown-menu').forEach(m => {
+                m.classList.remove('show-dropdown');
+                m.classList.add('hidden-dropdown');
+            });
+            document.querySelectorAll('[id^="icon-"]').forEach(i => i.style.transform = 'rotate(0deg)');
+
+            if (!isOpen) {
+                menu.classList.remove('hidden-dropdown');
+                menu.classList.add('show-dropdown');
+                if (icon) icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        window.addEventListener('click', (e) => {
+            if (!e.target.closest('[id^="dropdown-"]')) {
+                document.querySelectorAll('.dropdown-menu').forEach(m => {
+                    m.classList.remove('show-dropdown');
+                    m.classList.add('hidden-dropdown');
+                });
+                document.querySelectorAll('[id^="icon-"]').forEach(i => i.style.transform = 'rotate(0deg)');
+            }
+        });
+
+        function selectCustomOption(type, value, label) {
+            const textEl = document.getElementById(`selected-${type}-text`);
+            const inputEl = document.getElementById(`${type}Select`);
+            if (textEl) {
+                textEl.textContent = label;
+                textEl.classList.remove('text-slate-400');
+            }
+            if (inputEl) inputEl.value = value;
+            toggleCustomDropdown(type);
+        }
+
+        function selectActivityOption(nama, color) {
+            selectCustomOption('activity', nama, nama);
+        }
+
         async function fetchActivities() {
             try {
                 const response = await fetch(SCRIPT_URL, {
@@ -423,10 +472,14 @@ v<!DOCTYPE html>
                 });
                 const result = await response.json();
                 globalActivities = (result.ok && result.data) ? result.data : [
-                    { nama: "Kajian Rutin Ekonomi Syariah & Bedah Buku", color: "linear-gradient(to bottom right, #fff7ed, #ffedd5, #fed7aa)" }
+                    { nama: "Kajian Rutin Ekonomi Syariah & Bedah Buku" },
+                    { nama: "Rapat Koordinasi & Evaluasi Proker Bulanan" }
                 ];
             } catch (err) {
-                globalActivities = [{ nama: "Kajian Rutin Ekonomi Syariah & Bedah Buku", color: "linear-gradient(to bottom right, #fff7ed, #ffedd5, #fed7aa)" }];
+                globalActivities = [
+                    { nama: "Kajian Rutin Ekonomi Syariah & Bedah Buku" },
+                    { nama: "Rapat Koordinasi & Evaluasi Proker Bulanan" }
+                ];
             }
             renderActivityDropdowns();
             renderAdminActivityList();
@@ -436,7 +489,7 @@ v<!DOCTYPE html>
             const menu = document.getElementById('menu-activity');
             if (menu) {
                 menu.innerHTML = globalActivities.map(act => `
-                    <div onclick="selectActivityOption('${act.nama.replace(/'/g, "\\'")}', '${act.color}')" class="px-4 py-3 text-xs text-slate-700 hover:bg-orange-50 cursor-pointer">${act.nama}</div>
+                    <div onclick="selectActivityOption('${act.nama.replace(/'/g, "\\'")}')" class="px-4 py-3 text-xs text-slate-700 hover:bg-orange-50 cursor-pointer">${act.nama}</div>
                 `).join('');
             }
         }
@@ -447,253 +500,266 @@ v<!DOCTYPE html>
             listEl.innerHTML = globalActivities.map((act, index) => `
                 <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200 text-xs">
                     <span class="text-slate-700 font-medium truncate max-w-[260px]">${act.nama}</span>
-                    <button type="button" onclick="removeActivity(${index})" class="text-rose-600 hover:text-rose-800 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    <button type="button" onclick="deleteActivity(${index})" class="text-rose-500 hover:text-rose-700 font-bold px-2 py-1">Hapus</button>
                 </div>
             `).join('');
-            lucide.createIcons();
         }
 
         async function addNewActivity() {
             const input = document.getElementById('newActivityInput');
-            const val = input.value.trim();
-            if (!val) return;
-            globalActivities.push({ nama: val, color: "linear-gradient(to bottom right, #fff7ed, #ffedd5, #fed7aa)" });
-            input.value = "";
-            renderActivityDropdowns();
-            renderAdminActivityList();
-            await saveActivitiesToBackend();
-            showToast("Kegiatan ditambahkan!");
-        }
-
-        async function removeActivity(index) {
-            if (globalActivities.length <= 1) {
-                showToast("Minimal harus ada 1 kegiatan!", "error");
+            if (!input || !input.value.trim()) return;
+            const newName = input.value.trim();
+            if (globalActivities.some(a => a.nama.toLowerCase() === newName.toLowerCase())) {
+                showToast("Kegiatan sudah ada.", false);
                 return;
             }
-            globalActivities.splice(index, 1);
-            renderActivityDropdowns();
-            renderAdminActivityList();
-            await saveActivitiesToBackend();
-            showToast("Kegiatan dihapus!");
-        }
-
-        async function saveActivitiesToBackend() {
-            try {
-                await fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ action: 'simpanDaftarKegiatan', kegiatanList: globalActivities })
-                });
-            } catch (e) {}
-        }
-
-        function selectActivityOption(name, color) {
-            document.getElementById('activitySelect').value = name;
-            const textSpan = document.getElementById('selected-activity-text');
-            textSpan.textContent = name;
-            textSpan.className = "text-slate-700";
-            toggleCustomDropdown('activity');
-            document.getElementById('pageBody').style.background = color;
-        }
-
-        function toggleCustomDropdown(name) {
-            const menu = document.getElementById(`menu-${name}`);
-            const icon = document.getElementById(`icon-${name}`);
-            const isOpen = menu.classList.contains('show-dropdown');
-            ['activity', 'role', 'status'].forEach(item => {
-                document.getElementById(`menu-${item}`).className = "dropdown-menu hidden-dropdown absolute left-0 right-0 mt-2 bg-white border border-slate-200 rounded-2xl shadow-xl z-30 overflow-hidden py-1";
-            });
-            if (!isOpen) {
-                menu.classList.remove('hidden-dropdown');
-                menu.classList.add('show-dropdown');
-                icon.style.transform = 'rotate(180deg)';
-            }
-        }
-
-        function selectCustomOption(name, value, label) {
-            document.getElementById(`${name}Select`).value = value;
-            document.getElementById(`selected-${name}-text`).textContent = label;
-            toggleCustomDropdown(name);
-        }
-
-        function switchTab(tabName) {
-            const dTab = document.getElementById('tab-dashboard');
-            const aTab = document.getElementById('tab-admin');
-            const nD = document.getElementById('nav-dashboard');
-            const nA = document.getElementById('nav-admin');
-
-            if (tabName === 'dashboard') {
-                dTab.classList.remove('hidden');
-                aTab.classList.add('hidden');
-                nD.className = "px-3 py-2 rounded-2xl text-xs font-medium transition-all flex items-center space-x-1.5 bg-orange-50 text-orange-700 shadow-sm cursor-pointer";
-                nA.className = "px-3 py-2 rounded-2xl text-xs font-medium transition-all flex items-center space-x-1.5 text-slate-600 hover:bg-slate-100 cursor-pointer";
-            } else {
-                dTab.classList.add('hidden');
-                aTab.classList.remove('hidden');
-                nA.className = "px-3 py-2 rounded-2xl text-xs font-medium transition-all flex items-center space-x-1.5 bg-orange-50 text-orange-700 shadow-sm cursor-pointer";
-                nD.className = "px-3 py-2 rounded-2xl text-xs font-medium transition-all flex items-center space-x-1.5 text-slate-600 hover:bg-slate-100 cursor-pointer";
-            }
-            lucide.createIcons();
-        }
-
-        function showToast(message, type = 'success') {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-message').textContent = message;
-            toast.className = "fixed top-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-400 transform translate-y-0 opacity-100";
-            setTimeout(() => {
-                toast.className = "fixed top-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-400 transform -translate-y-10 opacity-0 pointer-events-none";
-            }, 4000);
-        }
-
-        async function submitAttendance(event) {
-            event.preventDefault();
-            const payload = {
-                action: 'submitAbsensi',
-                nama: document.getElementById('fullName').value,
-                nim: document.getElementById('nim').value,
-                kegiatan: document.getElementById('activitySelect').value,
-                peran: document.getElementById('roleSelect').value,
-                telp: document.getElementById('whatsapp').value,
-                keterangan: document.getElementById('statusSelect').value
-            };
-            showGlobalLoader(true);
-            try {
-                await fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-                showToast("Kehadiran berhasil dikirim!");
-                document.getElementById('attendanceForm').reset();
-                document.getElementById('selected-activity-text').textContent = "-- Pilih Kegiatan --";
-            } catch (error) {
-                showToast("Gagal terhubung.", "error");
-            } finally {
-                showGlobalLoader(false);
-            }
-        }
-
-        async function handleAdminLogin(event) {
-            event.preventDefault();
-            if (parseInt(document.getElementById('mathAnswer').value) !== correctMathAnswer) {
-                showToast("Jawaban matematika salah!", "error");
-                generateMathCaptcha();
-                return;
-            }
-            const username = document.getElementById('adminUser').value;
-            const password = document.getElementById('adminPass').value;
             showGlobalLoader(true);
             try {
                 const response = await fetch(SCRIPT_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ action: 'adminLogin', username, password })
+                    body: JSON.stringify({ action: 'tambahKegiatan', nama: newName })
                 });
                 const result = await response.json();
-                if (result.ok || (username === "admin" && password === "lkei2027")) {
-                    showToast("Login Berhasil!");
-                    document.getElementById('adminLoginCard').classList.add('hidden');
-                    document.getElementById('adminPanel').classList.remove('hidden');
-                    await loadAdminData();
+                if (result.ok) {
+                    globalActivities = result.data;
+                    input.value = '';
+                    renderActivityDropdowns();
+                    renderAdminActivityList();
+                    showToast("Kegiatan berhasil ditambahkan!");
                 } else {
-                    showToast("Login gagal!", "error");
-                    generateMathCaptcha();
+                    showToast(result.message || "Gagal menambah kegiatan", false);
                 }
             } catch (err) {
-                if (username === "admin" && password === "lkei2027") {
-                    document.getElementById('adminLoginCard').classList.add('hidden');
-                    document.getElementById('adminPanel').classList.remove('hidden');
-                    await loadAdminData();
-                } else {
-                    showToast("Kesalahan koneksi.", "error");
-                }
+                showToast("Terjadi kesalahan koneksi.", false);
             } finally {
                 showGlobalLoader(false);
+            }
+        }
+
+        async function deleteActivity(index) {
+            const act = globalActivities[index];
+            if (!confirm(`Yakin ingin menghapus kegiatan "${act.nama}"?`)) return;
+            showGlobalLoader(true);
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'hapusKegiatan', nama: act.nama })
+                });
+                const result = await response.json();
+                if (result.ok) {
+                    globalActivities = result.data;
+                    renderActivityDropdowns();
+                    renderAdminActivityList();
+                    showToast("Kegiatan berhasil dihapus.");
+                } else {
+                    showToast(result.message || "Gagal menghapus kegiatan", false);
+                }
+            } catch (err) {
+                showToast("Terjadi kesalahan koneksi.", false);
+            } finally {
+                showGlobalLoader(false);
+            }
+        }
+
+        function switchTab(tabName) {
+            const dashboardTab = document.getElementById('tab-dashboard');
+            const adminTab = document.getElementById('tab-admin');
+            const navDash = document.getElementById('nav-dashboard');
+            const navAdmin = document.getElementById('nav-admin');
+
+            if (tabName === 'dashboard') {
+                if (dashboardTab) dashboardTab.classList.remove('hidden');
+                if (adminTab) adminTab.classList.add('hidden');
+                if (navDash) {
+                    navDash.className = "px-3.5 py-2 rounded-2xl text-xs font-medium transition-all duration-300 flex items-center space-x-1.5 bg-orange-50 text-orange-700 shadow-sm cursor-pointer";
+                }
+                if (navAdmin) {
+                    navAdmin.className = "px-3.5 py-2 rounded-2xl text-xs font-medium transition-all duration-300 flex items-center space-x-1.5 text-slate-600 hover:bg-slate-100 cursor-pointer";
+                }
+            } else if (tabName === 'admin') {
+                if (dashboardTab) dashboardTab.classList.add('hidden');
+                if (adminTab) adminTab.classList.remove('hidden');
+                if (navDash) {
+                    navDash.className = "px-3.5 py-2 rounded-2xl text-xs font-medium transition-all duration-300 flex items-center space-x-1.5 text-slate-600 hover:bg-slate-100 cursor-pointer";
+                }
+                if (navAdmin) {
+                    navAdmin.className = "px-3.5 py-2 rounded-2xl text-xs font-medium transition-all duration-300 flex items-center space-x-1.5 bg-orange-50 text-orange-700 shadow-sm cursor-pointer";
+                }
+            }
+        }
+
+        async function submitAttendance(e) {
+            e.preventDefault();
+            const fullName = document.getElementById('fullName').value.trim();
+            const nim = document.getElementById('nim').value.trim();
+            const kegiatan = document.getElementById('activitySelect').value;
+            const peran = document.getElementById('roleSelect').value;
+            const whatsapp = document.getElementById('whatsapp').value.trim();
+            const status = document.getElementById('statusSelect').value;
+
+            if (!kegiatan) {
+                showToast("Silakan pilih kegiatan terlebih dahulu.", false);
+                return;
+            }
+
+            showGlobalLoader(true);
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'submitAbsensi', fullName, nim, kegiatan, peran, whatsapp, status })
+                });
+                const result = await response.json();
+                if (result.ok) {
+                    showToast("Kehadiran berhasil dikirim!");
+                    document.getElementById('attendanceForm').reset();
+                    selectCustomOption('activity', '', '-- Pilih Kegiatan --');
+                    selectCustomOption('role', 'Peserta', 'Peserta');
+                    selectCustomOption('status', 'Hadir', 'Hadir');
+                } else {
+                    showToast(result.message || "Gagal mengirim absensi.", false);
+                }
+            } catch (err) {
+                showToast("Terjadi kesalahan koneksi.", false);
+            } finally {
+                showGlobalLoader(false);
+            }
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('adminUser').value.trim();
+            const pass = document.getElementById('adminPass').value.trim();
+            const mathAns = parseInt(document.getElementById('mathAnswer').value);
+
+            if (mathAns !== correctMathAnswer) {
+                showToast("Jawaban verifikasi matematika salah!", false);
+                generateMathCaptcha();
+                return;
+            }
+
+            if (user === "admin" && pass === "lkei2026") {
+                showToast("Login berhasil!");
+                document.getElementById('adminLoginCard').classList.add('hidden');
+                document.getElementById('adminPanel').classList.remove('hidden');
+                fetchAttendanceData();
+            } else {
+                showToast("Username atau password salah!", false);
+                generateMathCaptcha();
             }
         }
 
         function logoutAdmin() {
             document.getElementById('adminLoginCard').classList.remove('hidden');
             document.getElementById('adminPanel').classList.add('hidden');
+            document.getElementById('adminUser').value = '';
+            document.getElementById('adminPass').value = '';
+            document.getElementById('mathAnswer').value = '';
             generateMathCaptcha();
+            showToast("Berhasil keluar admin.");
         }
 
-        async function loadAdminData() {
+        async function fetchAttendanceData() {
+            showGlobalLoader(true);
             try {
                 const response = await fetch(SCRIPT_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ action: 'getRekapAbsensi', filterKegiatan: 'Semua' })
+                    body: JSON.stringify({ action: 'getAbsensi' })
                 });
                 const result = await response.json();
-                if (result && result.data) {
-                    globalAttendanceData = result.data;
-                    renderTable(globalAttendanceData);
-                    document.getElementById('statTotal').textContent = globalAttendanceData.length;
-                    document.getElementById('statPanitia').textContent = globalAttendanceData.filter(i => i.peran === "Panitia").length;
-                    document.getElementById('statPeserta').textContent = globalAttendanceData.filter(i => i.peran !== "Panitia").length;
+                if (result.ok) {
+                    globalAttendanceData = result.data || [];
+                    renderAttendanceTable();
+                } else {
+                    showToast("Gagal memuat data absensi.", false);
                 }
-            } catch (e) {}
+            } catch (err) {
+                showToast("Terjadi kesalahan koneksi.", false);
+            } finally {
+                showGlobalLoader(false);
+            }
         }
 
-        function renderTable(dataList) {
+        function renderAttendanceTable() {
             const tbody = document.getElementById('attendanceTableBody');
-            if (!dataList || dataList.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">Belum ada data.</td></tr>`;
+            const statTotal = document.getElementById('statTotal');
+            const statPanitia = document.getElementById('statPanitia');
+            const statPeserta = document.getElementById('statPeserta');
+
+            if (statTotal) statTotal.textContent = globalAttendanceData.length;
+            if (statPanitia) statPanitia.textContent = globalAttendanceData.filter(i => i.peran === 'Panitia').length;
+            if (statPeserta) statPeserta.textContent = globalAttendanceData.filter(i => i.peran === 'Peserta').length;
+
+            if (!tbody) return;
+            if (globalAttendanceData.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">Belum ada data kehadiran.</td></tr>`;
                 return;
             }
-            tbody.innerHTML = dataList.map(item => `
-                <tr class="hover:bg-slate-50 transition">
-                    <td class="py-3 px-3">${item.timestamp || '-'}</td>
-                    <td class="py-3 px-3 font-semibold text-slate-900">${item.nama || '-'}</td>
-                    <td class="py-3 px-3">${item.nim || '-'}</td>
-                    <td class="py-3 px-3">${item.kegiatan || '-'}</td>
-                    <td class="py-3 px-3">${item.peran || '-'}</td>
-                    <td class="py-3 px-3">${item.telp || '-'}</td>
-                    <td class="py-3 px-3">${item.keterangan || '-'}</td>
+
+            tbody.innerHTML = globalAttendanceData.map(item => `
+                <tr class="hover:bg-slate-50/50">
+                    <td class="py-3 px-3 text-slate-400">${item.waktu || '-'}</td>
+                    <td class="py-3 px-3 font-medium text-slate-800">${item.nama || '-'}</td>
+                    <td class="py-3 px-3 text-slate-600">${item.nim || '-'}</td>
+                    <td class="py-3 px-3 text-slate-600">${item.kegiatan || '-'}</td>
+                    <td class="py-3 px-3">
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${item.peran === 'Panitia' ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-100 text-slate-800'}">${item.peran || 'Peserta'}</span>
+                    </td>
+                    <td class="py-3 px-3 text-slate-600">${item.whatsapp || '-'}</td>
+                    <td class="py-3 px-3">
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${item.status === 'Hadir' ? 'bg-teal-100 text-teal-800' : item.status === 'Izin' ? 'bg-blue-100 text-blue-800' : 'bg-amber-100 text-amber-800'}">${item.status || 'Hadir'}</span>
+                    </td>
                 </tr>
             `).join('');
         }
 
         function exportToExcel() {
-            if (!globalAttendanceData.length) return;
-            const ws = XLSX.utils.json_to_sheet(globalAttendanceData);
-            const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, "Rekap");
-            XLSX.writeFile(wb, "Rekap-Absensi.xlsx");
+            if (globalAttendanceData.length === 0) {
+                showToast("Tidak ada data untuk diexport.", false);
+                return;
+            }
+            const worksheet = XLSX.utils.json_to_sheet(globalAttendanceData);
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, "Data Absensi");
+            XLSX.writeFile(workbook, "Laporan_Absensi_LKEI.xlsx");
+            showToast("File Excel berhasil diunduh!");
         }
 
         function exportToCSV() {
-            if (!globalAttendanceData.length) return;
-            const ws = XLSX.utils.json_to_sheet(globalAttendanceData);
-            const csv = XLSX.utils.sheet_to_csv(ws);
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-            const link = document.createElement("a");
-            link.href = URL.createObjectURL(blob);
-            link.setAttribute("download", "Rekap-Absensi.csv");
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+            if (globalAttendanceData.length === 0) {
+                showToast("Tidak ada data untuk diexport.", false);
+                return;
+            }
+            const worksheet = XLSX.utils.json_to_sheet(globalAttendanceData);
+            const csvOutput = XLSX.utils.sheet_to_csv(worksheet);
+            const blob = new Blob([csvOutput], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "Laporan_Absensi_LKEI.csv";
+            a.click();
+            showToast("File CSV berhasil diunduh!");
         }
 
         function exportToPDF() {
-            if (!globalAttendanceData.length) return;
+            if (globalAttendanceData.length === 0) {
+                showToast("Tidak ada data untuk diexport.", false);
+                return;
+            }
             const { jsPDF } = window.jspdf;
-            const doc = new jsPDF('l', 'mm', 'a4');
-            doc.text("Rekapitulasi Absensi LKEI", 14, 15);
-            const tableData = globalAttendanceData.map(item => [
-                item.timestamp, item.nama, item.nim, item.kegiatan, item.peran, item.telp, item.keterangan
-            ]);
+            const doc = new jsPDF();
+            doc.text("Laporan Kehadiran LKEI - UNMUL", 14, 15);
+            const tableData = globalAttendanceData.map(i => [i.waktu, i.nama, i.nim, i.kegiatan, i.peran, i.whatsapp, i.status]);
             doc.autoTable({
-                head: [['Waktu', 'Nama', 'NIM', 'Kegiatan', 'Peran', 'WA', 'Status']],
+                head: [['Waktu', 'Nama', 'NIM/NIP', 'Kegiatan', 'Peran', 'No. WA', 'Status']],
                 body: tableData,
                 startY: 20,
-                theme: 'grid',
-                styles: { fontSize: 8 }
             });
-            doc.save("Rekap-Absensi.pdf");
+            doc.save("Laporan_Absensi_LKEI.pdf");
+            showToast("File PDF berhasil diunduh!");
         }
     </script>
 </body>
